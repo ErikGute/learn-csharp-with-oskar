@@ -189,7 +189,8 @@ for (int i = 0; i < tal.Length; i++)
 
 ## Prova själv i Provkör
 
-Lägg till i `01-grunder/Grunder.Provkor/Program.cs` och kör:
+Lägg till under *Prova själv* i `01-grunder/Grunder.Provkor/Program.cs`,
+ovanför `Sammanfatta();`, och kör programmet:
 
 ```csharp
 // 1. Skriv ut 10, 9, 8 ... 1 med en for-loop som räknar NEDÅT

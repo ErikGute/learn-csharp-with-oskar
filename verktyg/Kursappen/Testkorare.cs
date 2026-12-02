@@ -24,6 +24,7 @@ public sealed class Testkorare : IDisposable
     private readonly Dictionary<string, List<string>> byggfel = new();
     private readonly Dictionary<string, List<(string Fil, int Rad, string Kod)>> varningar = new();
     private FileSystemWatcher? bevakare;
+    private Timer? provkorningSnart;
     private Timer? fordrojning;
 
     public Testkorare(string rot, Handelser handelser, Func<string> elevnamn)
@@ -96,6 +97,13 @@ public sealed class Testkorare : IDisposable
     {
         var relativ = Path.GetRelativePath(rot, sokvag).Replace('\\', '/');
         var delar = relativ.Split('/');
+        if (relativ.StartsWith("min-dashboard/provkorningar/", StringComparison.Ordinal))
+        {
+            // Eleven har kört ett Provkör-program: visa det direkt, utan att köra testerna.
+            provkorningSnart?.Dispose();
+            provkorningSnart = new Timer(_ => handelser.Skicka("status", Status()), null, 400, Timeout.Infinite);
+            return;
+        }
         if (delar.Any(d => Ignorera.Contains(d)) || relativ.StartsWith(".."))
         {
             return;
@@ -255,7 +263,13 @@ public sealed class Testkorare : IDisposable
         {
             var lista = resultat.GetValueOrDefault(nr) ?? new List<Test>();
             return new OvningData(nr, Testresultat.Ovningsnamn.GetValueOrDefault(nr, $"Övning {nr}"),
-                lista.Count(t => t.Ok), lista.Count, byggfel.GetValueOrDefault(nr) ?? new List<string>());
+                lista.Count(t => t.Ok), lista.Count, byggfel.GetValueOrDefault(nr) ?? new List<string>())
+            {
+                Program = Ovningar.TryGetValue(nr, out var test) && HittaProgram(test) is { } program
+                    ? Path.GetRelativePath(rot, Path.GetDirectoryName(program)!).Replace('\\', '/')
+                    : null,
+                Provkorning = LasProvkorning(nr),
+            };
         }).Where(o => o.Totalt > 0 || o.Byggfel.Count > 0).ToList();
 
         var kodtips = Kodgranskning.Forklara(varningar.Values.SelectMany(v => v).Concat(Kodgranskning.EgnaKontroller(rot)));
@@ -270,12 +284,50 @@ public sealed class Testkorare : IDisposable
             Byggt = tester.Count > 0,
             Godkanda = tester.Count(t => t.Ok),
             Totalt = tester.Count,
-            Nasta = nasta == null ? null : new { namn = nasta.Namn, meddelande = nasta.Meddelande },
+            Nasta = nasta == null ? null : new { namn = nasta.Namn, meddelande = nasta.Meddelande, nr = nasta.Nr },
             Ovningar = ovningar,
             Tester = tester.Select(t => new { namn = t.Namn, nr = t.Nr, ok = t.Ok, meddelande = t.Meddelande }).ToList<object>(),
             Historik = Historik.Select(h => new { tid = h.Tid, godkanda = h.Godkanda, totalt = h.Totalt }).ToList<object>(),
             Kodtips = kodtips.Select(k => new { fil = k.Fil, rad = k.Rad, kod = k.Kod, problem = k.Problem, losning = k.Losning }).ToList<object>(),
         };
+    }
+
+    /// <summary>Provkör-projektet i samma övning som testprojektet, eller null.</summary>
+    private static string? HittaProgram(string testprojekt)
+    {
+        var ovning = Path.GetDirectoryName(Path.GetDirectoryName(testprojekt))!;
+        return Directory.EnumerateFiles(ovning, "*.Provkor.csproj", SearchOption.AllDirectories).FirstOrDefault();
+    }
+
+    private Provkorning? LasProvkorning(string nr)
+    {
+        var fil = Path.Combine(rot, "min-dashboard", "provkorningar", nr + ".json");
+        try
+        {
+            if (!File.Exists(fil))
+            {
+                return null;
+            }
+            var korning = JsonSerializer.Deserialize<Provkorning>(File.ReadAllText(fil), Handelser.Json);
+            if (korning == null || !Ovningar.TryGetValue(nr, out var test))
+            {
+                return korning;
+            }
+            // Har eleven ändrat sin kod (inte testerna eller programmet) efter körningen?
+            var ovning = Path.GetDirectoryName(Path.GetDirectoryName(test))!;
+            var senastAndrad = Directory.EnumerateFiles(ovning, "*.cs", SearchOption.AllDirectories)
+                .Where(f => !f.Contains(".Tests") && !f.Contains(".Provkor")
+                    && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}")
+                    && !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"))
+                .Select(File.GetLastWriteTime)
+                .DefaultIfEmpty(DateTime.MinValue)
+                .Max();
+            return korning with { KodAndradSedan = senastAndrad > korning.Tid.AddSeconds(2) };
+        }
+        catch (Exception fel) when (fel is IOException or JsonException or UnauthorizedAccessException)
+        {
+            return null;
+        }
     }
 
     private Dictionary<string, string> HittaOvningar()
@@ -366,7 +418,21 @@ public sealed class Testkorare : IDisposable
     }
 }
 
-public sealed record OvningData(string Nr, string Namn, int Godkanda, int Totalt, List<string> Byggfel);
+public sealed record OvningData(string Nr, string Namn, int Godkanda, int Totalt, List<string> Byggfel)
+{
+    /// <summary>Provkör-programmet som eleven ska köra, t.ex. "01-grunder/Grunder.Provkor", eller null.</summary>
+    public string? Program { get; init; }
+
+    /// <summary>Senaste gången eleven körde programmet, eller null.</summary>
+    public Provkorning? Provkorning { get; init; }
+}
+
+/// <summary>Skrivs av Provkör-programmet till min-dashboard/provkorningar/NN.json när eleven kör det.</summary>
+public sealed record Provkorning(DateTime Tid, int Ratt, int Fel, int EjGjorda, int Totalt)
+{
+    /// <summary>Elevens kod har ändrats efter att programmet kördes.</summary>
+    public bool KodAndradSedan { get; init; }
+}
 
 public sealed class StatusData
 {

@@ -19,10 +19,9 @@ Uppgifterna blir lite svårare inom varje del. Den sista i varje del är en
 
 1. Öppna filen för delen och leta upp uppgiften.
 2. Ta bort `throw new NotImplementedException();` och skriv din kod.
-3. **Provkör:** högerklicka på `Traning.Provkor` → **Set as Startup Project** → ▶.
-   Jämför med tabellen nedan. Byt gärna till egna värden i
-   [`Traning.Provkor/Program.cs`](Traning.Provkor/Program.cs).
-4. **Testa:** **Test → Run All Tests**. Testet för uppgiften ska bli grönt.
+3. **Kör programmet** `Traning.Provkor` (▶). Raderna för uppgiften ska visa `RÄTT`.
+   Se [▶ Kör programmet](#-kör-programmet--gör-det-innan-du-kör-testerna) nedan.
+4. **Testa** först när programmet visar `RÄTT`: **Test → Run All Tests**. Testet för uppgiften ska bli grönt.
 5. Commit, och nästa uppgift. Pusha i slutet av lektionen.
 
 Du behöver inte göra uppgifterna i ordning. Fastnar du, hoppa till nästa
@@ -33,9 +32,159 @@ Felmeddelandet säger exakt vad som är fel:
 ```
 Medel(3, 4) ska bli 3.5, men blev 3.
 ```
-Prova samma anrop i Provkör och se [Testkör din kod själv](../guider/testkora.md).
+Kör programmet och titta på raden för samma uppgift. Se också [Testkör din kod själv](../guider/testkora.md).
 
 ---
+
+## ▶ Kör programmet – gör det INNAN du kör testerna
+
+Efter varje uppgift ska du **köra programmet** och se vad din kod faktiskt
+gör. Testerna kör du först när programmet visar rätt svar.
+
+**Vad är det som körs?** Övningen har tre projekt, men bara ett av dem är ett program:
+
+| Projekt | Vad det är | Kan det startas? |
+|---|---|---|
+| `Traning` | **Klassbibliotek.** Här skriver du din kod (`Rakna.cs`, `Text.cs` och de andra). | Nej. Det har ingen startpunkt. |
+| `Traning.Provkor` | **Program.** Anropar dina metoder och skriver ut svaren. | **Ja.** Projektfilen har `<OutputType>Exe</OutputType>`, och `Program.cs` är startpunkten. |
+| `Traning.Tests` | **Testerna** som rättar din kod. | Nej. De körs i Test Explorer. |
+
+**Så kör du programmet**
+- **Visual Studio:** högerklicka på `Traning.Provkor` i Solution Explorer → **Set as Startup Project** → tryck **▶ Start** (F5).
+  Projektnamnet blir fetstilt. Får du felet *"A project with an output type of class library cannot be started directly"* är fel projekt valt.
+- **Terminalen:** `dotnet run --project 04-traning/Traning.Provkor`
+
+**Så läser du utskriften.** Varje rad visar vad din metod svarade (*ditt svar*) bredvid vad den ska svara (*ska bli*):
+
+Innan du har skrivit någon kod:
+```
+  –        3  Medel(3, 4)                        ska bli: 3.5            ditt svar: (inte gjord än)
+```
+När uppgiften är rätt:
+```
+  RÄTT     3  Medel(3, 4)                        ska bli: 3.5            ditt svar: 3.5
+```
+När något är fel (här räknar metoden med heltal, så decimalerna försvinner):
+```
+  FEL      3  Medel(3, 4)                        ska bli: 3.5            ditt svar: 3.0
+```
+
+| Står det | Betyder | Gör så här |
+|---|---|---|
+| `RÄTT` | Ditt svar stämmer med exemplet | Kör testerna. De provar fler värden, t.ex. 0 och negativa tal |
+| `FEL` | Ditt svar är fel | Jämför *ditt svar* med *ska bli*. Läs koden igen eller använd [debuggern](../guider/testkora.md#3-debuggern-stega-igenom-koden) |
+| `–` | Uppgiften är inte gjord än | Ta bort `throw new NotImplementedException();` och skriv din kod |
+| `KRASCH` | Koden kraschade | Felet står på raden, t.ex. `IndexOutOfRangeException` |
+
+Längst ner i `Program.cs` finns **Prova själv**. Där byter du värden och lägger till egna rader.
+
+Programmet går igenom **alla** anrop i tabellerna nedan, i samma ordning. Kolumnen *Ska bli* i tabellen är samma som *ska bli* i programmet.
+
+<details>
+<summary><b>Så här ska hela utskriften se ut när alla uppgifter är klara</b> (klicka)</summary>
+
+```
+=== Övning 04: Träning ===
+Ditt program kör dina metoder och jämför svaren med exemplen i README.
+
+Del 1: Räkna (Rakna.cs)
+  RÄTT     1  Dubbla(4)                          ska bli: 8              ditt svar: 8
+  RÄTT     1  Dubbla(-3)                         ska bli: -6             ditt svar: -6
+  RÄTT     2  Kvadrat(5)                         ska bli: 25             ditt svar: 25
+  RÄTT     2  Kvadrat(-4)                        ska bli: 16             ditt svar: 16
+  RÄTT     3  Medel(3, 4)                        ska bli: 3.5            ditt svar: 3.5
+  RÄTT     3  Medel(10, 20)                      ska bli: 15.0           ditt svar: 15.0
+  RÄTT     4  Rest(17, 5)                        ska bli: 2              ditt svar: 2
+  RÄTT     4  Rest(10, 2)                        ska bli: 0              ditt svar: 0
+  RÄTT     5  HelaMinuter(130)                   ska bli: 2              ditt svar: 2
+  RÄTT     5  HelaMinuter(59)                    ska bli: 0              ditt svar: 0
+  RÄTT     6  CelsiusTillFahrenheit(100)         ska bli: 212.0          ditt svar: 212.0
+  RÄTT     6  CelsiusTillFahrenheit(37.5)        ska bli: 99.5           ditt svar: 99.5
+  RÄTT     7  Rektangelarea(3, 4)                ska bli: 12.0           ditt svar: 12.0
+  RÄTT     7  Rektangelarea(2.5, 2)              ska bli: 5.0            ditt svar: 5.0
+  RÄTT     8  MedMoms(100)                       ska bli: 125.0          ditt svar: 125.0
+  RÄTT     8  MedMoms(80)                        ska bli: 100.0          ditt svar: 100.0
+
+Del 2: Text (Text.cs)
+  RÄTT     9  Halsa("Ali")                       ska bli: "Hej, Ali!"    ditt svar: "Hej, Ali!"
+  RÄTT    10  AntalTecken("hej då")              ska bli: 6              ditt svar: 6
+  RÄTT    10  AntalTecken("")                    ska bli: 0              ditt svar: 0
+  RÄTT    11  ForstaTecknet("Sara")              ska bli: 'S'            ditt svar: 'S'
+  RÄTT    12  Versaler("Hej Då 2")               ska bli: "HEJ DÅ 2"     ditt svar: "HEJ DÅ 2"
+  RÄTT    13  Presentera("Sara", 16)             ska bli: "Jag heter Sara och är 16 år." ditt svar: "Jag heter Sara och är 16 år."
+  RÄTT    14  AntalA("banan")                    ska bli: 2              ditt svar: 2
+  RÄTT    14  AntalA("Anna")                     ska bli: 1              ditt svar: 1
+  RÄTT    15  Baklanges("abc")                   ska bli: "cba"          ditt svar: "cba"
+  RÄTT    15  Baklanges("")                      ska bli: ""             ditt svar: ""
+  RÄTT    16  ArPalindrom("kajak")               ska bli: true           ditt svar: true
+  RÄTT    16  ArPalindrom("bil")                 ska bli: false          ditt svar: false
+
+Del 3: Villkor (Villkor.cs)
+  RÄTT    17  ArPositivt(5)                      ska bli: true           ditt svar: true
+  RÄTT    17  ArPositivt(0)                      ska bli: false          ditt svar: false
+  RÄTT    18  ArMyndig(18)                       ska bli: true           ditt svar: true
+  RÄTT    18  ArMyndig(17)                       ska bli: false          ditt svar: false
+  RÄTT    19  MinstAvTre(4, 2, 9)                ska bli: 2              ditt svar: 2
+  RÄTT    19  MinstAvTre(-1, 0, -5)              ska bli: -5             ditt svar: -5
+  RÄTT    20  Tecken(5)                          ska bli: "positivt"     ditt svar: "positivt"
+  RÄTT    20  Tecken(-3)                         ska bli: "negativt"     ditt svar: "negativt"
+  RÄTT    20  Tecken(0)                          ska bli: "noll"         ditt svar: "noll"
+  RÄTT    21  Biljettpris(8)                     ska bli: 50             ditt svar: 50
+  RÄTT    21  Biljettpris(12)                    ska bli: 100            ditt svar: 100
+  RÄTT    21  Biljettpris(65)                    ska bli: 70             ditt svar: 70
+  RÄTT    22  Veckodag(1)                        ska bli: "måndag"       ditt svar: "måndag"
+  RÄTT    22  Veckodag(7)                        ska bli: "söndag"       ditt svar: "söndag"
+  RÄTT    22  Veckodag(9)                        ska bli: "ogiltig"      ditt svar: "ogiltig"
+  RÄTT    23  FizzBuzz(9)                        ska bli: "Fizz"         ditt svar: "Fizz"
+  RÄTT    23  FizzBuzz(10)                       ska bli: "Buzz"         ditt svar: "Buzz"
+  RÄTT    23  FizzBuzz(15)                       ska bli: "FizzBuzz"     ditt svar: "FizzBuzz"
+  RÄTT    23  FizzBuzz(7)                        ska bli: "7"            ditt svar: "7"
+  RÄTT    24  ArSkottar(2024)                    ska bli: true           ditt svar: true
+  RÄTT    24  ArSkottar(1900)                    ska bli: false          ditt svar: false
+  RÄTT    24  ArSkottar(2000)                    ska bli: true           ditt svar: true
+
+Del 4: Loopar (Loopar.cs)
+  RÄTT    25  Stjarnor(5)                        ska bli: "*****"        ditt svar: "*****"
+  RÄTT    25  Stjarnor(0)                        ska bli: ""             ditt svar: ""
+  RÄTT    26  RaknaTill(5)                       ska bli: "1 2 3 4 5"    ditt svar: "1 2 3 4 5"
+  RÄTT    27  Nedrakning(3)                      ska bli: "3 2 1 Start!" ditt svar: "3 2 1 Start!"
+  RÄTT    28  SummaJamna(10)                     ska bli: 30             ditt svar: 30
+  RÄTT    28  SummaJamna(5)                      ska bli: 6              ditt svar: 6
+  RÄTT    29  Fakultet(5)                        ska bli: 120            ditt svar: 120
+  RÄTT    29  Fakultet(0)                        ska bli: 1              ditt svar: 1
+  RÄTT    30  Potens(2, 3)                       ska bli: 8              ditt svar: 8
+  RÄTT    30  Potens(7, 0)                       ska bli: 1              ditt svar: 1
+  RÄTT    31  AntalSiffror(12345)                ska bli: 5              ditt svar: 5
+  RÄTT    31  AntalSiffror(0)                    ska bli: 1              ditt svar: 1
+  RÄTT    32  Siffersumma(1234)                  ska bli: 10             ditt svar: 10
+  RÄTT    32  Siffersumma(99)                    ska bli: 18             ditt svar: 18
+
+Del 5: Arrayer (Arrayer.cs)
+  RÄTT    33  Forsta([4, 8, 1])                  ska bli: 4              ditt svar: 4
+  RÄTT    34  Sista([4, 8, 1])                   ska bli: 1              ditt svar: 1
+  RÄTT    35  Minsta([4, 8, 1, 6])               ska bli: 1              ditt svar: 1
+  RÄTT    35  Minsta([-2, -9, 0])                ska bli: -9             ditt svar: -9
+  RÄTT    36  Innehaller([4, 8, 1], 8)           ska bli: true           ditt svar: true
+  RÄTT    36  Innehaller([4, 8, 1], 5)           ska bli: false          ditt svar: false
+  RÄTT    37  AntalNegativa([3, -1, 0, -7])      ska bli: 2              ditt svar: 2
+  RÄTT    38  IndexAv([4, 8, 1, 8], 8)           ska bli: 1              ditt svar: 1
+  RÄTT    38  IndexAv([4, 8, 1], 5)              ska bli: -1             ditt svar: -1
+  RÄTT    39  Dubblera([1, 2, 3])                ska bli: [2, 4, 6]      ditt svar: [2, 4, 6]
+  RÄTT    40  BaraJamna([1, 2, 3, 4, 6])         ska bli: [2, 4, 6]      ditt svar: [2, 4, 6]
+  RÄTT    40  BaraJamna([1, 3])                  ska bli: []             ditt svar: []
+
+Prova själv (byt värden!)
+          Minsta(mittaTal)                   ditt svar: -3
+          AntalNegativa(mittaTal)            ditt svar: 2
+          Dubblera(mittaTal)                 ditt svar: [8, 16, -2, 12, -6]
+          Presentera("Kim", 17)              ditt svar: "Jag heter Kim och är 17 år."
+
+Sammanfattning: 76 RÄTT, 0 FEL, 0 inte gjorda (av 76).
+Nästa steg: kör testerna (Test -> Run All Tests). De provar fler värden.
+```
+
+Raderna under *Prova själv* visar bara ditt svar, eftersom du väljer värdena själv där.
+</details>
 
 ## Del 1: Räkna (`Rakna.cs`)
 
@@ -138,8 +287,8 @@ Prova samma anrop i Provkör och se [Testkör din kod själv](../guider/testkora
 | 40 ⭐ | Ny array med bara jämna tal | `BaraJamna([1, 2, 3, 4, 6])` | `[2, 4, 6]` |
 | | | `BaraJamna([1, 3])` | `[]` |
 
-> I tabellen skrivs arrayer som `[4, 8, 1]`. I C#-kod skriver du
-> `new[] { 4, 8, 1 }` eller `new int[] { 4, 8, 1 }`.
+> I tabellen skrivs arrayer som `[4, 8, 1]`. I C#-kod kan du skriva precis så när du
+> anropar en metod, `Forsta([4, 8, 1])`, eller `new[] { 4, 8, 1 }` i en variabel.
 
 ---
 

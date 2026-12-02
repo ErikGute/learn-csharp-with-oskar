@@ -117,8 +117,9 @@ Assert.Equal(8, Ovningar.StorstAvTva(3, 8));
 
 ## Prova själv i Provkör
 
-Du kan skriva egna metoder längst ner i en Provkör-fil, bredvid
-hjälpmetoden `Prova`. Lägg till:
+Du kan skriva egna metoder i en Provkör-fil, till exempel
+`01-grunder/Grunder.Provkor/Program.cs`. Lägg till metoden **under** raden
+`Sammanfatta();`, men ovanför rutan *Hjälpkod*:
 
 ```csharp
 static int Kvadrat(int tal)
@@ -127,7 +128,7 @@ static int Kvadrat(int tal)
 }
 ```
 
-och anropa den högre upp i filen, ovanför `Console.WriteLine("Klart!");`:
+och anropa den högre upp i filen, under *Prova själv* och ovanför `Sammanfatta();`:
 
 ```csharp
 Console.WriteLine(Kvadrat(7));

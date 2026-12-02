@@ -36,6 +36,7 @@
   nav button:hover { color: var(--text); }
   nav button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
   main { padding: 24px 0 60px; }
+  main.inre { padding: 24px 20px 60px; }
   section[hidden] { display: none; }
   h2 { font-size: 16px; margin: 28px 0 12px; }
   h2:first-child { margin-top: 0; }
@@ -109,6 +110,9 @@
   .blink-fel { animation: blinkfel 1.6s ease-out; }
   @keyframes blinkfel { 0% { box-shadow: 0 0 0 3px var(--fel); } 100% { box-shadow: var(--skugga); } }
   .ovning .fel { color: var(--fel); font-size: 13px; margin-top: 8px; }
+  .ovning .korning { font-size: 13px; margin-top: 8px; color: var(--svag); }
+  .ovning .korning.pamin { color: var(--varn, #a86a00); font-weight: 600; }
+  .nasta .korfirst { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--linje); font-size: 14px; }
   .ovning .fel pre { white-space: pre-wrap; margin: 4px 0 0; font-size: 12px; }
   .knapp { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 8px;
            padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; }
@@ -267,6 +271,18 @@ function satt(el, klass, text) {
   el.lastElementChild.textContent = text;
 }
 
+// Raden på övningskortet om Provkör-programmet: när det kördes och vad det visade.
+function korning(o) {
+  if (!o.program) return "";
+  const k = o.provkorning;
+  if (!k) return `<div class="korning pamin">▶ Du har inte kört programmet än. Kör det innan du kör testerna.</div>`;
+  const tid = new Date(k.tid).toLocaleString("sv-SE", { weekday: "short", hour: "2-digit", minute: "2-digit" });
+  const resultat = `${k.ratt} RÄTT, ${k.fel} FEL, ${k.ejGjorda} inte gjorda`;
+  return k.kodAndradSedan
+    ? `<div class="korning pamin">▶ Du har ändrat koden sedan du körde programmet (${esc(tid)}). Kör det igen!</div>`
+    : `<div class="korning">▶ Programmet kördes ${esc(tid)}: ${resultat}</div>`;
+}
+
 function ritaStatus(d) {
   $("titel").textContent = `Min progression – ${d.elev}`;
   document.title = d.totalt ? `${procent(d.godkanda, d.totalt)} % – Kursappen` : "Kursappen";
@@ -276,9 +292,14 @@ function ritaStatus(d) {
   if (!d.ovningar.length) return;
 
   let html = "";
+  const nastaOvning = d.nasta && d.ovningar.find((o) => o.nr === d.nasta.nr);
+  const korForst = nastaOvning?.program && (!nastaOvning.provkorning || nastaOvning.provkorning.kodAndradSedan)
+    ? `<div class="korfirst">▶ <b>Kör först programmet</b> och se vad din kod svarar:
+       högerklicka på <code>${esc(nastaOvning.program.split("/").pop())}</code> → Set as Startup Project → ▶ Start,
+       eller <code>dotnet run --project ${esc(nastaOvning.program)}</code></div>` : "";
   html += d.nasta
     ? `<div class="kort nasta"><div class="rubrik">Nästa steg</div><div class="test">${esc(d.nasta.namn)}</div>
-       <div class="medd">${esc(d.nasta.meddelande)}</div></div>`
+       <div class="medd">${esc(d.nasta.meddelande)}</div>${korForst}</div>`
     : `<div class="kort nasta"><div class="rubrik">Nästa steg</div><div class="test">🎉 Alla tester är gröna! Fantastiskt jobbat.</div></div>`;
   html += `<h2>Övningar</h2><div class="rutnat">`;
   for (const o of d.ovningar) {
@@ -288,7 +309,8 @@ function ritaStatus(d) {
     html += `<div class="kort ovning ${blink}"><div class="rad"><span class="nr">${esc(o.nr)}</span>
       <span class="namn">${esc(o.namn)}</span><span class="antal">${klar ? "🏆 " : ""}${o.godkanda}/${o.totalt}</span></div>
       <div class="stapel ${klar ? "klar" : ""}"><div style="width:${p}%"></div></div>
-      ${o.byggfel.length ? `<div class="fel">⚠ Koden går inte att bygga:<pre>${esc(o.byggfel.join("\n"))}</pre></div>` : ""}</div>`;
+      ${o.byggfel.length ? `<div class="fel">⚠ Koden går inte att bygga:<pre>${esc(o.byggfel.join("\n"))}</pre></div>` : ""}
+      ${korning(o)}</div>`;
     forra[o.nr] = o.godkanda;
   }
   html += `</div>`;

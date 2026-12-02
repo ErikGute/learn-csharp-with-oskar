@@ -68,6 +68,9 @@ Visual Studio öppnas med alla övningar. *(VS Code: skriv `code .` i stället.)
 ### Steg 8: Sätt igång
 1. Läs **[Så jobbar du i kursen](guider/sa-jobbar-du.md)**. Den förklarar hur allt hänger ihop.
 2. Öppna **[övning 01](01-grunder)** och börja med uppgift 1.
+3. **Kör programmet** för övning 01 innan du skriver någon kod: högerklicka på
+   `Grunder.Provkor` → **Set as Startup Project** → **▶ Start**. Du ska se en lista
+   där varje rad slutar med *(inte gjord än)*. Det betyder att allt fungerar.
 
 ✅ **Du är klar med uppstarten när:** Kursappen visar ditt namn och övningarna,
 och Visual Studio visar projekten i Solution Explorer.
@@ -88,9 +91,9 @@ och Visual Studio visar projekten i Solution Explorer.
 ## Varje lektion
 
 ```
- Starta       Hämta nytt  →  Läs  →  Skriv kod  →  Provkör  →  Testa  →  Commit  →  Push
- Kursappen    från läraren   uppgift              (▶)        (Kursappen  (spara)    (skicka,
-                                                              visar live)            rättning)
+ Starta       Hämta nytt  →  Läs  →  Skriv kod  →  KÖR PROGRAMMET  →  Testa  →  Commit  →  Push
+ Kursappen    från läraren   uppgift              (▶, ska visa     (Kursappen  (spara)    (skicka,
+                                                   RÄTT)            visar live)            rättning)
 ```
 
 ```powershell
@@ -134,7 +137,7 @@ något annat, använd **[Uppslagsboken](uppslagsbok.html)**.
 | `dotnet build` | Bygg allt och visa fel |
 | `dotnet test` | Kör alla tester |
 | `dotnet test --filter "DisplayName~01 ·"` | Kör bara testerna för övning 01 |
-| `dotnet run --project 04-traning/Traning.Provkor` | Kör ett Provkör-program |
+| `dotnet run --project 04-traning/Traning.Provkor` | **Kör programmet** för en övning (här 04). Gör det före testerna |
 | `dotnet format 01-grunder/Grunder` | Rätta formatering och kodstil automatiskt |
 
 ### Labbarna
@@ -191,24 +194,49 @@ Alla guider finns i **[guider/](guider/README.md)**. Läs de fem första innan d
 ## Så jobbar du med en övning
 
 1. Öppna övningens mapp och läs dess README.
-2. Skriv din kod i den fil som README:n anger. **Ändra inte i testfilerna.**
-   **Provkör** med egna värden: högerklicka på övningens `Provkor`-projekt,
-   välj **Set as Startup Project** och tryck ▶. Läs mer i
-   [Testkör din kod själv](guider/testkora.md).
-   Kör sedan testerna med **Test → Run All Tests**.
-3. Spara, committa och pusha:
+2. **Skriv din kod** i den fil som README:n anger. **Ändra inte i testfilerna.**
+3. **Kör programmet.** Högerklicka på övningens `Provkor`-projekt → **Set as Startup Project** → **▶ Start**
+   (eller `dotnet run --project 01-grunder/Grunder.Provkor`). Programmet kör din kod och visar
+   *ditt svar* bredvid vad det *ska bli*. Raden för uppgiften ska visa `RÄTT`.
+4. **Kör testerna** först när programmet visar `RÄTT`: **Test → Run All Tests**.
+   Testerna provar fler värden än programmet, till exempel 0 och tomma listor.
+5. Spara, committa och pusha:
    ```bash
    git add .
    git commit -m "Löste uppgift 1"
    git push
    ```
-4. Gå till fliken **Actions** i din fork och klicka på den senaste körningen.
+6. Gå till fliken **Actions** i din fork och klicka på den senaste körningen.
    Där ser du en tabell med alla tester:
    - ✅ = godkänt
    - ❌ = inte godkänt än
 
    På forkens startsida syns resultatet också som en grön bock ✓ eller ett rött kryss ✗
    bredvid din senaste commit.
+
+### Varför köra programmet, och inte bara testerna?
+
+| | ▶ Kör programmet | 🧪 Kör testerna |
+|---|---|---|
+| Vad händer? | Din kod körs på riktigt, och du **ser** vad den gör | Testerna kör din kod i bakgrunden och svarar rätt eller fel |
+| Vad ser du? | *Ditt svar* bredvid vad det *ska bli*, rad för rad | Grönt eller rött |
+| Vem väljer värdena? | Du (ändra under *Prova själv*) | Läraren |
+| När? | **Först**, efter varje uppgift | **Sedan**, när programmet visar `RÄTT` |
+
+Ett riktigt program är det man bygger. Testerna finns för att kontrollera det.
+Kör du bara testerna lär du dig gissa tills det blir grönt, i stället för att
+förstå vad koden gör. **Kursappen visar när du senast körde programmet för varje övning.**
+
+### Vad gör att ett program kan köras?
+
+Bara ett **program** kan startas med ▶. I varje övning är det `Provkor`-projektet:
+
+- Projektfilen (`.csproj`) har raden `<OutputType>Exe</OutputType>`.
+- Det har en **startpunkt**: filen `Program.cs`. Där börjar datorn, på första kodraden, och kör rad för rad nedåt.
+
+Projektet där du skriver dina lösningar är ett **klassbibliotek**. Det har ingen startpunkt
+och kan inte köras själv. Programmet *anropar* metoderna i det. Läs mer i
+[guiden om filstrukturen](guider/filstruktur.md).
 
 Du kan pusha hur många gånger du vill. Varje push rättas på nytt.
 
@@ -268,3 +296,13 @@ git push
 ```
 
 Står det `CONFLICT`: räck upp handen.
+
+**Konflikt i en `Program.cs` i ett `Provkor`-projekt?** Det händer om du har ändrat i
+programmet och läraren har uppdaterat det. Ta lärarens nya version (dina lösningar i
+klassbiblioteket påverkas inte), till exempel för övning 01:
+```bash
+git checkout --theirs 01-grunder/Grunder.Provkor/Program.cs
+git add .
+git commit --no-edit
+git push
+```

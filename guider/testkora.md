@@ -1,22 +1,23 @@
 # Guide: Testkör din kod själv
 
-Testerna säger **om** din kod är rätt. För att förstå **varför** den blir
-fel behöver du kunna köra den själv, med egna värden, och titta på vad som
-händer. Här är tre sätt, från enklast till mest kraftfullt.
+Testerna säger **om** din kod är rätt. För att förstå **vad** din kod gör,
+och **varför** den blir fel, behöver du köra den själv och titta på vad som
+händer. **Kör alltid programmet först, och testerna sedan.** Här är tre sätt,
+från enklast till mest kraftfullt.
 
 | Sätt | Bäst när du vill | Kortkommando |
 |---|---|---|
-| 1. Provkör | Prova en metod med egna värden | ▶ / F5 |
+| 1. Kör programmet | Se vad din kod svarar, bredvid vad den ska svara | ▶ / F5 |
 | 2. Skriv ut | Se ett värde mitt i en loop | – |
 | 3. Debuggern | Stega igenom koden rad för rad | F9, F5, F10 |
 
 ---
 
-## 1. Provkör-projektet
+## 1. Kör programmet (Provkör-projektet)
 
-Varje övning har ett eget litet program, ett **Provkör-projekt**, som
-anropar dina metoder och skriver ut svaren. Det rättas inte, så du får
-ändra hur du vill.
+Varje övning har ett eget litet **program**, ett Provkör-projekt, som
+anropar dina metoder, skriver ut svaren och jämför dem med exemplen i
+övningens README. Det rättas inte, så du får ändra hur du vill.
 
 | Övning | Provkör-projekt |
 |---|---|
@@ -30,15 +31,30 @@ anropar dina metoder och skriver ut svaren. Det rättas inte, så du får
    **Set as Startup Project**. Projektnamnet blir fetstilt.
 2. Tryck på **▶ Start** (eller **F5**).
 
-Ett konsolfönster visar resultatet:
+I terminalen gör du samma sak med `dotnet run --project 01-grunder/Grunder.Provkor`.
+
+Ett konsolfönster visar resultatet, en rad per anrop:
 ```
-StorstAvTva(3, 8)              = 8
-ArJamnt(7)                     = False
-Betyg(85)                      = (inte gjord ännu)
+Del 1: Villkor
+  RÄTT     1  StorstAvTva(3, 8)                  ska bli: 8              ditt svar: 8
+  FEL      2  ArJamnt(4)                         ska bli: true           ditt svar: false
+  –        3  Betyg(85)                          ska bli: "B"            ditt svar: (inte gjord än)
+
+Sammanfattning: 1 RÄTT, 1 FEL, 1 inte gjorda (av 3).
+Nästa steg: titta på raderna med FEL. Jämför ditt svar med det som ska bli.
 ```
 
+| Står det | Betyder |
+|---|---|
+| `RÄTT` | Ditt svar stämmer med exemplet. Kör testerna |
+| `FEL` | Ditt svar är fel. Jämför *ditt svar* med *ska bli* |
+| `–` | Uppgiften är inte gjord än |
+| `KRASCH` | Koden kraschade. Felet står på raden |
+
+Kursappen visar när du senast körde programmet för varje övning.
+
 ### Ändra värdena
-Byt talen i `Program.cs` och kör igen. Prova särskilt **kantfall**,
+Längst ner i `Program.cs` finns **Prova själv**. Byt talen där och kör igen. Prova särskilt **kantfall**,
 värden där det ofta blir fel:
 - `0` och negativa tal
 - en tom array: `new int[0]`
@@ -138,8 +154,8 @@ Ta reda på vilka värden testet skickade in. Dubbelklicka på testet så
 ## Ett bra arbetssätt
 
 1. **Skriv** koden för en uppgift.
-2. **Provkör** med exemplet från uppgiften. Blir det rätt?
-3. **Provkör** med egna kantfall: 0, negativa tal, tom array.
+2. **Kör programmet.** Visar raden för uppgiften `RÄTT`?
+3. **Prova själv** med egna kantfall: 0, negativa tal, tom array.
 4. Blir något konstigt? **Skriv ut** eller **debugga**.
 5. **Kör testerna** när du tror att allt stämmer.
 6. **Committa och pusha.**

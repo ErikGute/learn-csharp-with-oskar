@@ -74,7 +74,7 @@ Instruktionerna finns i [README-filen i repots rot](../README.md#kom-igång-gör
    └──────┬───────┘
           ▼
    ┌──────────────┐
-   │ 3. Provkör   │  med egna värden (▶ i Provkör-projektet)
+   │ 3. Kör       │  programmet (▶ i Provkör-projektet). Visar raden RÄTT?
    └──────┬───────┘
           ▼
    ┌──────────────┐        nej
@@ -132,7 +132,8 @@ kan hämtas utan konflikter.
 |---|---|
 | …veta vad jag ska göra i en övning | `README.md` i övningens mapp |
 | …skriva min kod | Filen som README:n pekar på, t.ex. `Grunder/Grunder.cs` |
-| …prova min kod med egna värden | Övningens `Provkor`-projekt |
+| …se vad min kod gör | **Kör programmet**: övningens `Provkor`-projekt (▶). Gör det före testerna |
+| …prova min kod med egna värden | *Prova själv* längst ner i `Program.cs` i `Provkor`-projektet |
 | …se om mina tester är gröna | **Test Explorer** i Visual Studio |
 | …se hur långt jag har kommit | Öppna **Kursappen** från Start-menyn (fungerar offline, uppdateras när du sparar) |
 | …slå upp ett C#-ord, ett kommando eller ett felmeddelande | **`uppslagsbok.html`**, eller fliken Uppslagsbok i Kursappen |

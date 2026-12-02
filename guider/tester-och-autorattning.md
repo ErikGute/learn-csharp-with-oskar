@@ -71,7 +71,8 @@ nästan alltid gröna på GitHub också.
         ├── 2. Installerar .NET
         ├── 3. Bygger allt och kör alla tester
         ├── 4. Gör en tabell med resultatet
-        └── 5. Granskar kodstilen och ger tips
+        ├── 5. Granskar kodstilen och ger tips
+        └── 6. Skriver hur många tester som är gröna (läraren ser det)
         │
         ▼
   ✅ eller ❌ visas vid din commit
@@ -88,7 +89,15 @@ Instruktionerna för stegen ligger i filen
    med alla tester, ✅ eller ❌, och en kommentar om vad som är fel.
 
 Du ser också en liten ✓ eller ✗ bredvid din senaste commit på forkens
-startsida.
+startsida. Klickar du på den ser du raden **progression**, t.ex.
+`23/35 01:5/5 02:4/4 …`: hur många tester som är gröna, totalt och per
+övning (`bygg` betyder att övningen inte går att kompilera).
+
+### Vad läraren ser
+Läraren ser **progression**-raden för din senaste push, alltså hur långt du
+har kommit i varje övning, och när du senast pushade. Läraren behöver inte
+ladda ner din kod för det. Därför är det bra att pusha ofta, även när allt
+inte är klart.
 
 ### Om körningen är röd
 Det betyder att **minst ett** test inte gick igenom. Det är helt normalt
@@ -160,13 +169,13 @@ Kursappen. **Tipsen påverkar aldrig rättningen.**
 
 ---
 
-## Tester eller Provkör?
+## Kör programmet först, testerna sedan
 
-| | Provkör | Tester |
+| | ▶ Programmet (Provkör) | 🧪 Testerna |
 |---|---|---|
-| Vem väljer värdena? | Du | Läraren |
-| Svar | Skrivs ut, du bedömer själv | Rätt eller fel |
-| Bäst för | Att förstå och experimentera | Att kontrollera att allt är rätt |
+| Vem väljer värdena? | Exemplen i README, och du under *Prova själv* | Läraren |
+| Vad ser du? | *Ditt svar* bredvid vad det *ska bli* | Rätt eller fel |
+| Bäst för | Att se vad koden gör och förstå den | Att kontrollera alla fall, även kantfallen |
 
-Använd **båda**: provkör medan du jobbar och kör testerna när du tror att
-du är klar. Se [Testkör din kod själv](testkora.md).
+Kör **programmet** efter varje uppgift. Kör **testerna** när programmet visar `RÄTT`.
+Se [Testkör din kod själv](testkora.md).

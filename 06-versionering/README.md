@@ -87,18 +87,41 @@ Skriv bokstaven för ditt svar i [`svar.txt`](svar.txt), till exempel `Fråga 1:
 
 Ta ärendena **i ordning**. Biblioteket är version **1.0.0** när du börjar.
 
+### ▶ Kör programmet efter varje ärende
+
+`Prisraknare` är ett **klassbibliotek** och kan inte startas. `Prisraknare.Provkor` är ett
+**program** som *använder* biblioteket, precis som Kim, Sara och Ali gör i sina program.
+Det kan startas eftersom projektfilen har `<OutputType>Exe</OutputType>` och `Program.cs` är startpunkten.
+
+- **Visual Studio:** högerklicka på `Prisraknare.Provkor` → **Set as Startup Project** → **▶ Start**
+- **Terminalen:** `dotnet run --project 06-versionering/Prisraknare.Provkor`
+
+När du börjar ser det ut så här. Ärende 1 är buggen du ska rätta:
+```
+Från början (version 1.0.0)
+  RÄTT     0  MedMoms(100)                       ska bli: 125.0          ditt svar: 125.0
+
+Ärende 1: Rabatten blir konstig
+  FEL      1  Rabatt(200, 10)                    ska bli: 180.0          ditt svar: 20.0
+  FEL      1  Rabatt(80, 25)                     ska bli: 60.0           ditt svar: 20.0
+```
+När ärende 1 är klart ska båda raderna visa `RÄTT`. För ärende 2, 3 och 5 tar du bort `//`
+framför raderna för ärendet i `Program.cs` när du har lagt till metoden. I ärende 4 går
+programmet inte att bygga förrän du har ändrat det. Det är meningen.
+
 ### Arbetsgång för VARJE ärende
 
 ```
-1. Läs ärendet
-2. Ändra koden i Prisraknare/Pris.cs
-3. Kör testerna. Testet för ärendet ska bli grönt
-4. Bestäm: är det PATCH, MINOR eller MAJOR?
-5. Höj <Version> i Prisraknare/Prisraknare.csproj
-6. Skriv den nya versionen ÖVERST i CHANGELOG.md
-7. Committa:   git commit -am "Ärende 1: Rätta rabattberäkningen"
-8. Tagga:      git tag v1.0.1
-9. Pusha:      git push   och   git push --tags
+ 1. Läs ärendet
+ 2. Ändra koden i Prisraknare/Pris.cs
+ 3. Kör programmet Prisraknare.Provkor (▶). Raderna för ärendet ska visa RÄTT
+ 4. Kör testerna. Testet för ärendet ska bli grönt
+ 5. Bestäm: är det PATCH, MINOR eller MAJOR?
+ 6. Höj <Version> i Prisraknare/Prisraknare.csproj
+ 7. Skriv den nya versionen ÖVERST i CHANGELOG.md
+ 8. Committa:   git commit -am "Ärende 1: Rätta rabattberäkningen"
+ 9. Tagga:      git tag v1.0.1
+10. Pusha:      git push   och   git push --tags
 ```
 
 Exempel på hur en ny version skrivs i `CHANGELOG.md` (överst, under texten):

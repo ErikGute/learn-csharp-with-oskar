@@ -80,6 +80,35 @@ public sealed class Installningar
         return Environment.UserName;
     }
 
+    private string? githubNamn;
+
+    /// <summary>
+    /// Elevens GitHub-namn, taget från adressen till forken (git remote origin),
+    /// t.ex. "kalle99" ur https://github.com/kalle99/learn-csharp-with-oskar.git.
+    /// Läraren använder det för att koppla ihop Kursappen med elevens fork.
+    /// </summary>
+    public string GithubNamn(string? rot)
+    {
+        if (githubNamn != null || rot == null)
+        {
+            return githubNamn ?? "";
+        }
+        try
+        {
+            var start = new ProcessStartInfo("git", "remote get-url origin") { WorkingDirectory = rot, RedirectStandardOutput = true, RedirectStandardError = true };
+            using var process = Process.Start(start)!;
+            var adress = process.StandardOutput.ReadToEnd().Trim();
+            process.WaitForExit();
+            var traff = System.Text.RegularExpressions.Regex.Match(adress, @"github\.com[:/]([A-Za-z0-9-]+)/");
+            githubNamn = traff.Success ? traff.Groups[1].Value : "";
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            githubNamn = ""; // git saknas
+        }
+        return githubNamn;
+    }
+
     /// <summary>Hittar repots rotmapp: från --repo, från inställningarna eller genom att gå uppåt från programmet.</summary>
     public static string? HittaRepo(string? franArgument, string? sparat)
     {

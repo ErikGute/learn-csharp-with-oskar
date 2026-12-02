@@ -151,8 +151,8 @@ for (int i = 0; i < 3; i++)
 ## Prova själv i Provkör
 
 Öppna `01-grunder/Grunder.Provkor/Program.cs` och lägg till raderna
-**ovanför** `Console.WriteLine("Klart!");`. Tryck ▶ och gissa svaret
-**innan** du kör.
+under *Prova själv*, **ovanför** `Sammanfatta();`. Gissa svaret
+**innan** du kör programmet med ▶.
 
 ```csharp
 // 1. Heltalsdivision

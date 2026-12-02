@@ -162,7 +162,12 @@ using Verktyg;
 Console.WriteLine(Halsning.Skapa("klassen"));
 ```
 
-**8. Tryck på ▶ Start.** Nu fungerar det, eftersom `HejApp` är ett program.
+**8. Kör programmet.** Tryck på **▶ Start** (eller kör `dotnet run --project HejApp` i terminalen).
+Nu fungerar det, eftersom `HejApp` är ett program. Kontrollera att konsolfönstret visar exakt:
+```
+Hej, klassen!
+```
+Kör testerna först när du har sett den raden.
 
 **9. Committa och pusha** som vanligt.
 
@@ -196,6 +201,12 @@ Skapa i mappen `03-filstruktur`:
    Siffrorna `5` och `20` ska räknas ut med dina metoder, inte skrivas in för hand.
 
 3. En **solution** som heter `RaknaApp` och innehåller båda projekten.
+
+### Kör ditt program innan du kör testerna
+När du är klar: **kör `RaknaApp`** (▶ Start, eller `dotnet run --project RaknaApp` i mappen
+`03-filstruktur`). Konsolfönstret ska visa exakt de två raderna ovan. Ändra sedan tillfälligt
+talen i `Program.cs`, t.ex. till `6 + 7`, och kör igen. Ändras svaret? Då räknar dina metoder
+på riktigt. Ställ tillbaka och kör testerna.
 
 ### Tips
 - Skriv ut text och värden tillsammans så här: `Console.WriteLine($"2 + 3 = {resultat}");`

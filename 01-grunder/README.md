@@ -5,7 +5,7 @@ jobba dig nedåt. Varje uppgift är en egen metod.
 
 **Här skriver du din kod:** [`Grunder/Grunder.cs`](Grunder/Grunder.cs)
 
-**Här provar du din kod:** [`Grunder.Provkor/Program.cs`](Grunder.Provkor/Program.cs)
+**Här kör du din kod:** programmet [`Grunder.Provkor/Program.cs`](Grunder.Provkor/Program.cs). Se [▶ Kör programmet](#-kör-programmet--gör-det-innan-du-kör-testerna) nedan.
 
 **Läs först:** [Variabler och datatyper](../guider/variabler-och-datatyper.md),
 [Villkor, loopar och arrayer](../guider/villkor-och-loopar.md) och
@@ -14,15 +14,95 @@ jobba dig nedåt. Varje uppgift är en egen metod.
 ## Så jobbar du
 1. Öppna `Grunder.cs` och leta upp metoden för uppgiften.
 2. Ta bort raden `throw new NotImplementedException();` och skriv din kod.
-3. **Provkör** med egna värden: högerklicka på `Grunder.Provkor` och välj
-   **Set as Startup Project**, tryck sedan ▶. Ändra gärna värdena i
-   `Program.cs`. Se [Testkör din kod själv](../guider/testkora.md).
-4. Kör testerna i **Test Explorer** (**Test → Run All Tests**).
+3. **Kör programmet** `Grunder.Provkor` (▶). Raden för uppgiften ska visa `RÄTT`.
+   Se [▶ Kör programmet](#-kör-programmet--gör-det-innan-du-kör-testerna) nedan.
+4. **Kör testerna** först när programmet visar `RÄTT`: **Test → Run All Tests**.
    Testerna för just den uppgiften ska bli gröna.
 5. Committa och pusha. Gå sedan vidare till nästa uppgift.
 
 Det är helt okej att pusha efter varje uppgift. Då ser du hur antalet
 gröna tester växer under fliken **Actions**.
+
+## ▶ Kör programmet – gör det INNAN du kör testerna
+
+Efter varje uppgift ska du **köra programmet** och se vad din kod faktiskt
+gör. Testerna kör du först när programmet visar rätt svar.
+
+**Vad är det som körs?** Övningen har tre projekt, men bara ett av dem är ett program:
+
+| Projekt | Vad det är | Kan det startas? |
+|---|---|---|
+| `Grunder` | **Klassbibliotek.** Här skriver du din kod (`Grunder.cs`). | Nej. Det har ingen startpunkt. |
+| `Grunder.Provkor` | **Program.** Anropar dina metoder och skriver ut svaren. | **Ja.** Projektfilen har `<OutputType>Exe</OutputType>`, och `Program.cs` är startpunkten. |
+| `Grunder.Tests` | **Testerna** som rättar din kod. | Nej. De körs i Test Explorer. |
+
+**Så kör du programmet**
+- **Visual Studio:** högerklicka på `Grunder.Provkor` i Solution Explorer → **Set as Startup Project** → tryck **▶ Start** (F5).
+  Projektnamnet blir fetstilt. Får du felet *"A project with an output type of class library cannot be started directly"* är fel projekt valt.
+- **Terminalen:** `dotnet run --project 01-grunder/Grunder.Provkor`
+
+**Så läser du utskriften.** Varje rad visar vad din metod svarade (*ditt svar*) bredvid vad den ska svara (*ska bli*):
+
+Innan du har skrivit någon kod:
+```
+  –        1  StorstAvTva(3, 8)                  ska bli: 8              ditt svar: (inte gjord än)
+```
+När uppgiften är rätt:
+```
+  RÄTT     1  StorstAvTva(3, 8)                  ska bli: 8              ditt svar: 8
+```
+När något är fel (här returnerar metoden det minsta talet i stället för det största):
+```
+  FEL      1  StorstAvTva(3, 8)                  ska bli: 8              ditt svar: 3
+```
+
+| Står det | Betyder | Gör så här |
+|---|---|---|
+| `RÄTT` | Ditt svar stämmer med exemplet | Kör testerna. De provar fler värden, t.ex. 0 och negativa tal |
+| `FEL` | Ditt svar är fel | Jämför *ditt svar* med *ska bli*. Läs koden igen eller använd [debuggern](../guider/testkora.md#3-debuggern-stega-igenom-koden) |
+| `–` | Uppgiften är inte gjord än | Ta bort `throw new NotImplementedException();` och skriv din kod |
+| `KRASCH` | Koden kraschade | Felet står på raden, t.ex. `IndexOutOfRangeException` |
+
+Längst ner i `Program.cs` finns **Prova själv**. Där byter du värden och lägger till egna rader.
+
+<details>
+<summary><b>Så här ska hela utskriften se ut när alla uppgifter är klara</b> (klicka)</summary>
+
+```
+=== Övning 01: Grunder ===
+Ditt program kör dina metoder och jämför svaren med exemplen i README.
+
+Del 1: Villkor
+  RÄTT     1  StorstAvTva(3, 8)                  ska bli: 8              ditt svar: 8
+  RÄTT     2  ArJamnt(4)                         ska bli: true           ditt svar: true
+  RÄTT     3  Betyg(85)                          ska bli: "B"            ditt svar: "B"
+
+Del 2: Loopar
+  RÄTT     4  SummaUppTill(4)                    ska bli: 10             ditt svar: 10
+  RÄTT     5  AntalJamnaUppTill(10)              ska bli: 5              ditt svar: 5
+  RÄTT     6  Gangertabell(3)                    ska bli: [3, 6, 9, 12, 15, 18, 21, 24, 27, 30] ditt svar: [3, 6, 9, 12, 15, 18, 21, 24, 27, 30]
+
+Del 3: Arrayer
+  RÄTT     7  Summa([2, 5, 1])                   ska bli: 8              ditt svar: 8
+  RÄTT     8  Storsta([4, 9, 2])                 ska bli: 9              ditt svar: 9
+  RÄTT     9  AntalStorreAn([3, 8, 1, 9, 5], 4)  ska bli: 3              ditt svar: 3
+  RÄTT    10  Medelvarde([1, 2])                 ska bli: 1.5            ditt svar: 1.5
+  RÄTT    11  Vand([1, 2, 3])                    ska bli: [3, 2, 1]      ditt svar: [3, 2, 1]
+
+Prova själv (byt värden!)
+          Summa(mittaTal)                    ditt svar: 22
+          Storsta(mittaTal)                  ditt svar: 9
+          AntalStorreAn(mittaTal, 5)         ditt svar: 2
+          Medelvarde(mittaTal)               ditt svar: 5.5
+          Vand(mittaTal)                     ditt svar: [7, 2, 9, 4]
+          Summan av 1 till 100 är 5050
+
+Sammanfattning: 11 RÄTT, 0 FEL, 0 inte gjorda (av 11).
+Nästa steg: kör testerna (Test -> Run All Tests). De provar fler värden.
+```
+
+Raderna under *Prova själv* visar bara ditt svar, eftersom du väljer värdena själv där.
+</details>
 
 ## Regel
 Lös uppgifterna med **if-satser och loopar**. Du får inte använda färdiga
