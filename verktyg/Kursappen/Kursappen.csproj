@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Kursappen: elevens dashboard med hot-reload, uppslagsbok och exit tickets.
+    Ligger medvetet INTE i learn-csharp-with-oskar.sln, eftersom appen själv
+    bygger och testar övningarna.
+    Installera:  installera.cmd i repots rotmapp
+    Kör direkt:  dashboard.cmd i repots rotmapp
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Kursappen</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Sidor/index.html" LogicalName="index.html" />
+    <EmbeddedResource Include="Sidor/uppslagsbok-mall.html" LogicalName="uppslagsbok-mall.html" />
+  </ItemGroup>
+
+</Project>

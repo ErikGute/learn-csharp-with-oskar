@@ -102,7 +102,9 @@ git add .
 git commit -m "Uppgift 1–4 i övning 01"
 git push
 ```
-Gå sedan till din fork på GitHub, öppna fliken **Actions** och se resultatet.
+Gå sedan till din fork på GitHub och öppna fliken **Actions** för att se
+rättningen. På din egen dator ser du progressionen i **Kursappen** (ikonen
+i Start-menyn), även utan internet. Den uppdateras av sig själv när du sparar.
 
 > **Pusha alltid innan du går.** Det du inte har pushat finns bara på
 > datorn. Läraren kan inte se det, och det rättas inte.
@@ -132,7 +134,10 @@ kan hämtas utan konflikter.
 | …skriva min kod | Filen som README:n pekar på, t.ex. `Grunder/Grunder.cs` |
 | …prova min kod med egna värden | Övningens `Provkor`-projekt |
 | …se om mina tester är gröna | **Test Explorer** i Visual Studio |
-| …se min rättning | Fliken **Actions** i min fork på GitHub |
+| …se hur långt jag har kommit | Öppna **Kursappen** från Start-menyn (fungerar offline, uppdateras när du sparar) |
+| …slå upp ett C#-ord, ett kommando eller ett felmeddelande | **`uppslagsbok.html`**, eller fliken Uppslagsbok i Kursappen |
+| …se min rättning i detalj | Fliken **Actions** i min fork på GitHub |
+| …få tips om min kodstil | Vågstrecken i editorn, och fliken Kodtips i Kursappen. Se [Kodstandard](kodstandard.md) |
 | …hitta rätt i Visual Studio eller VS Code | [Visual Studio och VS Code](visual-studio-och-vscode.md) |
 | …förstå något bättre | [guider/](README.md) |
 

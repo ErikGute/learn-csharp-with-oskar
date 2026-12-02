@@ -1,0 +1,104 @@
+using System.Diagnostics;
+using System.Text.Json;
+
+namespace Kursappen;
+
+/// <summary>
+/// Elevens inställningar. Sparas i %APPDATA%\Kursappen\installningar.json
+/// (på Mac/Linux i ~/.config/Kursappen).
+/// </summary>
+public sealed class Installningar
+{
+    public string Id { get; set; } = Guid.NewGuid().ToString("N")[..12];
+    public string? Namn { get; set; }
+    public string? Repo { get; set; }
+
+    /// <summary>Lärarpanelens adress. Tomt = hitta den automatiskt i nätverket.</summary>
+    public string? Lararpanel { get; set; }
+
+    private static string Mapp
+    {
+        get
+        {
+            var bas = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create);
+            if (string.IsNullOrEmpty(bas))
+            {
+                bas = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config");
+            }
+            return Path.Combine(bas, "Kursappen");
+        }
+    }
+
+    private static string Fil => Path.Combine(Mapp, "installningar.json");
+
+    public static Installningar Las()
+    {
+        try
+        {
+            if (File.Exists(Fil))
+            {
+                return JsonSerializer.Deserialize<Installningar>(File.ReadAllText(Fil)) ?? new Installningar();
+            }
+        }
+        catch (JsonException)
+        {
+            // trasig fil: börja om
+        }
+        var ny = new Installningar();
+        ny.Spara();
+        return ny;
+    }
+
+    public void Spara()
+    {
+        Directory.CreateDirectory(Mapp);
+        File.WriteAllText(Fil, JsonSerializer.Serialize(this, new JsonSerializerOptions { WriteIndented = true }));
+    }
+
+    /// <summary>Elevens namn: det man har skrivit i appen, annars git-namnet, annars Windows-användaren.</summary>
+    public string VisningsNamn(string rot)
+    {
+        if (!string.IsNullOrWhiteSpace(Namn))
+        {
+            return Namn.Trim();
+        }
+        try
+        {
+            var start = new ProcessStartInfo("git", "config user.name") { WorkingDirectory = rot, RedirectStandardOutput = true };
+            using var process = Process.Start(start)!;
+            var namn = process.StandardOutput.ReadToEnd().Trim();
+            process.WaitForExit();
+            if (namn.Length > 0)
+            {
+                return namn;
+            }
+        }
+        catch (System.ComponentModel.Win32Exception)
+        {
+            // git saknas
+        }
+        return Environment.UserName;
+    }
+
+    /// <summary>Hittar repots rotmapp: från --repo, från inställningarna eller genom att gå uppåt från programmet.</summary>
+    public static string? HittaRepo(string? franArgument, string? sparat)
+    {
+        foreach (var kandidat in new[] { franArgument, sparat })
+        {
+            if (kandidat != null && File.Exists(Path.Combine(kandidat, "learn-csharp-with-oskar.sln")))
+            {
+                return Path.GetFullPath(kandidat);
+            }
+        }
+        var mapp = new DirectoryInfo(AppContext.BaseDirectory);
+        while (mapp != null)
+        {
+            if (File.Exists(Path.Combine(mapp.FullName, "learn-csharp-with-oskar.sln")))
+            {
+                return mapp.FullName;
+            }
+            mapp = mapp.Parent;
+        }
+        return null;
+    }
+}

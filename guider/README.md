@@ -3,6 +3,9 @@
 Läs guiderna i ordning första gången (de fem första innan du börjar). Sedan fungerar de som uppslagsbok,
 både under övningarna och när du arbetar på egen hand.
 
+> 🔎 **Snabbt uppslag:** öppna [`uppslagsbok.html`](../uppslagsbok.html) i repomappen (eller fliken
+> *Uppslagsbok* i Kursappen) och sök på C#-ord, metoder, felmeddelanden och kommandon.
+
 ## Börja här
 
 | Nr | Guide | Handlar om |
@@ -28,6 +31,15 @@ både under övningarna och när du arbetar på egen hand.
 |---|---|---|---|
 | 10 | [Filstrukturen i C#](filstruktur.md) | Solution, projekt, kodfiler, program eller bibliotek | 03 |
 | 11 | [Recept: skapa projekt](skapa-projekt.md) | Skapa eget bibliotek och program, vanliga fel | 03 och egna projekt |
+| 12 | [Kodstandard och automatiska tips](kodstandard.md) | Namn, klamrar, formatering, hur du läser och fixar tipsen | Alla övningar |
+
+## Samarbete och versioner
+
+| Nr | Guide | Handlar om | Används i |
+|---|---|---|---|
+| 13 | [Merge-konflikter](merge-konflikter.md) | Varför konflikter uppstår, markeringarna, lösa i fem steg, avbryta | 05 |
+| 14 | [Versionering](versionering.md) | SemVer, vad som bryter ett API, ändringslogg, git-taggar | 06 |
+| 15 | [Ändra och ångra historik](andra-historik.md) | amend, revert, rebase -i, cherry-pick, reset, bisect, reflog | 07 |
 
 ## "Prova själv"
 

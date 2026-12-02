@@ -6,6 +6,8 @@ name: Autorättning
 # under fliken Actions -> Autorättning -> Run workflow.
 on:
   push:
+    branches:
+      - '**'   # alla grenar, men inte taggar
   workflow_dispatch:
 
 jobs:
@@ -16,6 +18,8 @@ jobs:
     steps:
       - name: Hämta koden
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # hela historiken och alla taggar (behövs i övning 06)
 
       - name: Installera .NET
         uses: actions/setup-dotnet@v4
@@ -28,7 +32,12 @@ jobs:
           --logger trx
           --logger "console;verbosity=normal"
           --results-directory testresultat
+          2>&1 | tee testlogg.txt
 
       - name: Skriv sammanfattning
         if: always()
         run: python3 .github/scripts/sammanfattning.py testresultat >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Kodgranskning (tips, påverkar inte rättningen)
+        if: always()
+        run: python3 .github/scripts/kodgranskning.py testlogg.txt kodtips.json

@@ -70,7 +70,8 @@ nästan alltid gröna på GitHub också.
         ├── 1. Hämtar din kod
         ├── 2. Installerar .NET
         ├── 3. Bygger allt och kör alla tester
-        └── 4. Gör en tabell med resultatet
+        ├── 4. Gör en tabell med resultatet
+        └── 5. Granskar kodstilen och ger tips
         │
         ▼
   ✅ eller ❌ visas vid din commit
@@ -97,6 +98,55 @@ så länge du inte är klar med alla övningar. Titta i tabellen för att se
 Står det *"Koden gick inte att kompilera"* finns det ett kompileringsfel
 någonstans. Då kan inga tester köras alls. Bygg i Visual Studio och kolla
 **Error List**.
+
+---
+
+## Kursappen: din dashboard (på din egen dator)
+
+Du kan se hur långt du har kommit utan att pusha och utan internet.
+
+**Installera den en gång:** dubbelklicka på **`installera.cmd`** i repomappen.
+Då får du ikonen **Kursappen** i Start-menyn och på skrivbordet. Starta den
+som vilket program som helst. (Vill du inte installera? Dubbelklicka på
+**`dashboard.cmd`** i stället.)
+
+Kursappen öppnar en sida i webbläsaren och ligger sedan och **vaktar din
+kod**. Varje gång du sparar en fil bygger den om och kör testerna för just
+den övningen, och sidan uppdateras av sig själv efter några sekunder. Du
+behöver aldrig ladda om. På sidan finns:
+
+- **Förloppsstaplar** för varje övning, och totalt
+- **Nästa steg**: det första testet som inte är grönt än, med en förklaring
+- **Byggfel**: om koden inte går att bygga syns det direkt på övningens kort
+- **Utveckling**: en graf över hur många tester du har haft gröna
+- **Kodtips**: samma tips som i GitHub Actions
+- **Alla tester**, övning för övning
+- **Uppslagsbok**: sök efter C#-ord, metoder, felmeddelanden, git- och dotnet-kommandon (tryck **/** för att söka)
+- **Exit ticket**: när läraren startar ett quiz i slutet av lektionen dyker det upp här
+
+Under **⚙ Inställningar** kan du skriva ditt namn, så att läraren ser vem du
+är. I klassrummet hittar Kursappen lärarens dator av sig själv. Om den inte
+gör det, skriv in adressen som läraren visar.
+
+Resultaten sparas i mappen `min-dashboard`, som bara finns på din dator. Den
+laddas inte upp till GitHub. Läraren ser bara hur många tester du har gröna
+och dina quizsvar, aldrig din kod.
+
+> **Läraren har uppdaterat Kursappen?** Då visas en lila rad längst ner på
+> sidan. Stäng appen (stäng det minimerade fönstret) och dubbelklicka på
+> `installera.cmd` igen. Avinstallera med `avinstallera.cmd`.
+
+Uppslagsboken finns också som en egen fil: öppna **`uppslagsbok.html`** i
+repomappen.
+
+---
+
+## Tips om kodstil
+
+Samtidigt som testerna körs granskas din kod mot kursens
+[kodstandard](kodstandard.md). Tipsen syns i sammanfattningen under
+**💡 Tips om kodstil**, som små notiser i koden på GitHub, och i
+Kursappen. **Tipsen påverkar aldrig rättningen.**
 
 ---
 

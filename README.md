@@ -3,20 +3,156 @@
 Övningar i C# som rättas automatiskt. Du skriver koden, pushar till GitHub
 och får direkt veta vilka tester som är godkända.
 
-## Börja här
+## 🚀 Kom igång – steg för steg
 
-1. **Läs [Så jobbar du i kursen](guider/sa-jobbar-du.md).** Den förklarar
-   hur allt hänger ihop och vad du gör varje lektion.
-2. **Gör [Kom igång](#kom-igång-görs-en-gång)** längre ner på den här sidan (en gång).
-3. **Börja med övning 01.**
+Gör stegen **i ordning**, en gång. Det tar ungefär 20 minuter. Bocka av
+efter hand. Fastnar du, se [Om något strular](#om-något-strular) längst ner
+i det här avsnittet.
 
-Så här ser varje lektion ut:
+### Steg 0: Det här behöver du
+
+| Program | Hämta här | Kontrollera i PowerShell |
+|---|---|---|
+| Ett **GitHub-konto** | github.com → *Sign up* | – |
+| **Git** | git-scm.com/downloads | `git --version` |
+| **.NET 10 SDK** | dotnet.microsoft.com/download | `dotnet --version` ska börja med `10.` |
+| **Visual Studio 2026 Community** (kryssa i *.NET desktop development*) eller **VS Code** med tillägget *C# Dev Kit* | visualstudio.microsoft.com | – |
+
+Öppna **PowerShell**: tryck på Windows-tangenten, skriv `powershell` och tryck Enter.
+
+### Steg 1: Forka repot
+Klicka på **Fork** uppe till höger på den här sidan och sedan på **Create fork**.
+Nu har du en egen kopia. Kontrollera att det står **ditt-namn / learn-csharp-with-oskar** överst.
+
+### Steg 2: Slå på autorättningen
+I **din fork**: gå till fliken **Actions** och klicka på den gröna knappen
+**I understand my workflows, go ahead and enable them**.
+*(Hoppar du över det här rättas ingenting när du pushar.)*
+
+### Steg 3: Klona din fork till datorn
+Byt `DITT-NAMN` mot **ditt eget** GitHub-namn:
+```powershell
+mkdir C:\github-repos
+cd C:\github-repos
+git clone https://github.com/DITT-NAMN/learn-csharp-with-oskar.git
+cd learn-csharp-with-oskar
+```
+
+### Steg 4: Koppla till lärarens repo
+Då kan du hämta nya övningar när läraren lägger ut dem:
+```powershell
+git remote add upstream https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git
+```
+
+### Steg 5: Tala om vem du är för git
+Använd samma e-post som på GitHub:
+```powershell
+git config --global user.name "Förnamn Efternamn"
+git config --global user.email "din-epost@exempel.se"
+```
+
+### Steg 6: Installera Kursappen
+Dubbelklicka på **`installera.cmd`** i repomappen (eller skriv `.\installera.cmd`
+i PowerShell). Då får du programmet **Kursappen** i Start-menyn och på skrivbordet.
+
+Kursappen visar hur långt du har kommit och **uppdateras av sig själv när du
+sparar**. Den har också en uppslagsbok och tar emot lärarens exit tickets. Låt
+den vara igång under lektionen.
+
+### Steg 7: Öppna övningarna
+```powershell
+start learn-csharp-with-oskar.sln
+```
+Visual Studio öppnas med alla övningar. *(VS Code: skriv `code .` i stället.)*
+
+### Steg 8: Sätt igång
+1. Läs **[Så jobbar du i kursen](guider/sa-jobbar-du.md)**. Den förklarar hur allt hänger ihop.
+2. Öppna **[övning 01](01-grunder)** och börja med uppgift 1.
+
+✅ **Du är klar med uppstarten när:** Kursappen visar ditt namn och övningarna,
+och Visual Studio visar projekten i Solution Explorer.
+
+### Om något strular
+
+| Problem | Lösning |
+|---|---|
+| `git` eller `dotnet` känns inte igen | Installera programmet (steg 0) och **starta om PowerShell** |
+| `git push` ger `403` | Du har klonat lärarens repo. Klona **din fork** (steg 3) |
+| Testerna står som *Not Run* i Visual Studio | Windows-skyddet *Smart App Control* stoppar testerna. Visa läraren |
+| ▶ ger felet *class library cannot be started* | Högerklicka på ett `Provkor`-projekt → **Set as Startup Project** |
+| Kursappen hittar inte lärarpanelen | Klicka på lärarstatusen i Kursappen och skriv in adressen som läraren visar |
+| Annat | Läs [Så jobbar du i kursen](guider/sa-jobbar-du.md#när-något-går-fel), fråga en kompis, räck upp handen |
+
+---
+
+## Varje lektion
 
 ```
- Hämta nytt  →  Läs  →  Skriv kod  →  Provkör  →  Testa  →  Commit  →  Push  →  Kolla Actions
- från läraren   uppgift              (▶)        (Test     (spara)    (skicka)   (rättning)
-                + guide                          Explorer)
+ Starta       Hämta nytt  →  Läs  →  Skriv kod  →  Provkör  →  Testa  →  Commit  →  Push
+ Kursappen    från läraren   uppgift              (▶)        (Kursappen  (spara)    (skicka,
+                                                              visar live)            rättning)
 ```
+
+```powershell
+cd C:\github-repos\learn-csharp-with-oskar
+git pull --no-rebase --no-edit upstream main    # 1. hämta nytt från läraren
+start learn-csharp-with-oskar.sln               # 2. öppna övningarna
+# ... jobba, Kursappen visar dina resultat medan du sparar ...
+git add .                                       # 3. välj alla ändringar
+git commit -m "Löste uppgift 3"                 # 4. spara en version
+git push                                        # 5. skicka in, rättningen startar
+```
+
+## Användbara kommandon
+
+Kör kommandona i PowerShell i repots rotmapp
+(`cd C:\github-repos\learn-csharp-with-oskar`). Behöver du slå upp
+något annat, använd **[Uppslagsboken](uppslagsbok.html)**.
+
+### Kursappen
+| Kommando | Gör |
+|---|---|
+| Ikonen **Kursappen** | Starta din dashboard (efter `installera.cmd`) |
+| `.\dashboard.cmd` | Starta Kursappen utan att installera den |
+| `.\installera.cmd` | Installera, eller uppdatera efter att du har hämtat nytt från läraren |
+| `.\avinstallera.cmd` | Ta bort Kursappen (din kod påverkas inte) |
+
+### Git
+| Kommando | Gör |
+|---|---|
+| `git status` | Vad har ändrats? Vad är nästa steg? **Kör den ofta.** |
+| `git log --oneline --graph` | Visa historiken |
+| `git diff` | Visa exakt vilka rader du har ändrat |
+| `git restore <fil>` | Ångra ändringar i en fil som inte är committade |
+| `git commit --amend --no-edit` | Lägg till glömda ändringar i senaste commit (före push) |
+| `git merge --abort` | Avbryt en merge med konflikter |
+| `git remote -v` | Visa vart `origin` och `upstream` pekar |
+
+### .NET
+| Kommando | Gör |
+|---|---|
+| `dotnet build` | Bygg allt och visa fel |
+| `dotnet test` | Kör alla tester |
+| `dotnet test --filter "DisplayName~01 ·"` | Kör bara testerna för övning 01 |
+| `dotnet run --project 04-traning/Traning.Provkor` | Kör ett Provkör-program |
+| `dotnet format 01-grunder/Grunder` | Rätta formatering och kodstil automatiskt |
+
+### Labbarna
+| Kommando | Gör |
+|---|---|
+| `dotnet run --project 05-konflikter/Konfliktlabb` | Öva på merge-konflikter (meny) |
+| `dotnet run --project 07-historik/Historiklabb` | Öva på att rätta gammal historik (meny) |
+| `.\kontrollera.cmd` | Kontrollera ditt scenario (i scenariots mapp) |
+
+### Visual Studio
+| Tangent | Gör |
+|---|---|
+| **Ctrl+Shift+B** | Bygg |
+| **F5** / **Ctrl+F5** | Kör med / utan debugger |
+| **Ctrl+R, A** | Kör alla tester |
+| **F9** | Brytpunkt |
+| **Ctrl+K, Ctrl+D** | Formatera filen |
+| **Ctrl+.** | Snabbfix (glödlampan) |
 
 ## Övningar
 
@@ -26,6 +162,9 @@ Så här ser varje lektion ut:
 | 02 | [Sortera en lista](02-sortera-lista) | [Villkor och loopar](guider/villkor-och-loopar.md), [Testkör](guider/testkora.md) |
 | 03 | [Filstrukturen i C#](03-filstruktur) | [Filstrukturen](guider/filstruktur.md), [Recept: skapa projekt](guider/skapa-projekt.md) |
 | 04 | [Träning – 40 små uppgifter](04-traning) | [Variabler](guider/variabler-och-datatyper.md), [Villkor och loopar](guider/villkor-och-loopar.md) |
+| 05 | [Merge-konflikter](05-konflikter) | [Merge-konflikter](guider/merge-konflikter.md), [Git och GitHub](guider/git-och-github.md) |
+| 06 | [Versionering](06-versionering) | [Versionering](guider/versionering.md) |
+| 07 | [Rätta gammal historik](07-historik) | [Ändra och ångra historik](guider/andra-historik.md) |
 
 ## Guider
 
@@ -44,41 +183,10 @@ Alla guider finns i **[guider/](guider/README.md)**. Läs de fem första innan d
 | [Testkör din kod själv](guider/testkora.md) | Provkör, debuggern, läsa testfel |
 | [Filstrukturen i C#](guider/filstruktur.md) | Solution, projekt, program eller bibliotek |
 | [Recept: skapa projekt](guider/skapa-projekt.md) | Bygga eget program och bibliotek |
-
----
-
-## Kom igång (görs en gång)
-
-### 1. Forka repot
-Klicka på **Fork** uppe till höger och sedan på **Create fork**.
-Kontrollera att det står **ditt-namn / learn-csharp-with-oskar** överst.
-
-### 2. Slå på autorättningen
-GitHub stänger av automatiska körningar i nya forkar.
-
-1. Gå till fliken **Actions** i **din fork**.
-2. Klicka på den gröna knappen **I understand my workflows, go ahead and enable them**.
-
-Gör du inte det här steget händer ingenting när du pushar.
-
-### 3. Klona din fork
-Byt `DITT-NAMN` mot **ditt eget** GitHub-namn. Klona din fork, inte lärarens repo,
-annars går det inte att pusha.
-```bash
-git clone https://github.com/DITT-NAMN/learn-csharp-with-oskar.git
-cd learn-csharp-with-oskar
-start learn-csharp-with-oskar.sln
-```
-Den sista raden öppnar övningarna i Visual Studio. Använder du VS Code, skriv `code .` i stället.
-Se [Visual Studio och VS Code](guider/visual-studio-och-vscode.md).
-
-### 4. Koppla till lärarens repo
-Då kan du hämta nya övningar när de kommer:
-```bash
-git remote add upstream https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git
-```
-
----
+| [Kodstandard och automatiska tips](guider/kodstandard.md) | Namn, klamrar, formatering och tipsen du får |
+| [Merge-konflikter](guider/merge-konflikter.md) | Varför konflikter uppstår och hur du löser dem |
+| [Versionering](guider/versionering.md) | MAJOR.MINOR.PATCH, ändringslogg och taggar |
+| [Ändra och ångra historik](guider/andra-historik.md) | amend, revert, rebase -i, cherry-pick, bisect, reflog |
 
 ## Så jobbar du med en övning
 
