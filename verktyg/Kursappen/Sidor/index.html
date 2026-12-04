@@ -118,6 +118,10 @@
            padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; }
   .knapp.sekundar { background: transparent; color: var(--accent); }
   .knapp:disabled { opacity: .5; cursor: default; }
+  .gitfel { display: none; background: var(--fel-ljus); color: var(--text); border-bottom: 3px solid var(--fel); padding: 14px 20px; }
+  .gitfel .inre { max-width: 1040px; margin: 0 auto; }
+  .gitfel pre { background: var(--kort); border: 1px solid var(--linje); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 8px 0; }
+  .gitfel b.rubrik { color: var(--fel); }
   .nyversion { position: fixed; inset: auto 0 0 0; background: #6d28d9; color: #fff; text-align: center; padding: 10px; display: none; }
   .borta { position: fixed; inset: auto 0 0 0; background: var(--fel); color: #fff; text-align: center; padding: 10px; display: none; }
   dialog { border: 1px solid var(--linje); border-radius: 12px; background: var(--kort); color: var(--text);
@@ -142,6 +146,7 @@
 </style>
 </head>
 <body>
+<div class="gitfel" id="gitfel"></div>
 <header>
   <div class="inre">
     <div class="topp">
@@ -466,7 +471,7 @@ async function start() {
   kalla.addEventListener("korning", (e) => { const k = JSON.parse(e.data); satt($("korstatus"), "kor", k.text + "…"); });
   kalla.addEventListener("larare", (e) => ritaLarare(JSON.parse(e.data)));
   kalla.addEventListener("quiz", (e) => ritaQuiz(JSON.parse(e.data)));
-  kalla.onopen = () => { $("borta").style.display = "none"; kollaVersion(); };
+  kalla.onopen = () => { $("borta").style.display = "none"; kollaVersion(); kollaGit(); };
   kalla.onerror = () => ($("borta").style.display = "block");
 }
 const startflik = location.hash.slice(1);
@@ -480,6 +485,35 @@ async function kollaVersion() {
   } catch { /* appen är inte igång */ }
 }
 setInterval(kollaVersion, 60000);
+
+// Är repot kopplat till elevens fork? Annars går det inte att pusha.
+async function kollaGit() {
+  let g;
+  try { g = await (await fetch("/api/git")).json(); } catch { return; }
+  const ruta = $("gitfel");
+  const lagg = "git remote add upstream https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git";
+  if (g.originFel) {
+    ruta.innerHTML = `<div class="inre"><b class="rubrik">⚠ Du har klonat lärarens repo, inte din fork.</b>
+      Då kan du inte pusha, och läraren ser inte din progression.
+      <code>origin</code> pekar på <b>${esc(g.origin)}</b> men ska peka på <b>ditt</b> GitHub-konto.
+      Byt <code>DITT-GITHUB-NAMN</code> mot ditt användarnamn på GitHub och kör i PowerShell:
+      <pre>cd C:\\github-repos\\learn-csharp-with-oskar
+git remote set-url origin https://github.com/DITT-GITHUB-NAMN/learn-csharp-with-oskar.git
+${lagg}
+git remote -v
+git push -u origin main</pre>
+      Har du ingen fork än: öppna lärarens repo på GitHub och klicka <b>Fork</b> först.
+      Den här rutan försvinner av sig själv när det är rätt.</div>`;
+    ruta.style.display = "block";
+  } else if (g.upstreamSaknas) {
+    ruta.innerHTML = `<div class="inre"><b class="rubrik">Lärarens repo är inte kopplat.</b>
+      Utan det kan du inte hämta nya övningar. Kör en gång i PowerShell:<pre>${lagg}</pre></div>`;
+    ruta.style.display = "block";
+  } else {
+    ruta.style.display = "none";
+  }
+}
+setInterval(kollaGit, 20000);
 </script>
 </body>
 </html>

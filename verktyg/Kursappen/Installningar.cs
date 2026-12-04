@@ -80,33 +80,62 @@ public sealed class Installningar
         return Environment.UserName;
     }
 
-    private string? githubNamn;
+    /// <summary>Lärarens GitHub-konto, där kursrepot ligger. Ingen elev får ha det som origin.</summary>
+    public const string Lararen = "OskarRayFrayssinet";
+
+    private GitKoppling? koppling;
+    private DateTime koppladLast;
 
     /// <summary>
     /// Elevens GitHub-namn, taget från adressen till forken (git remote origin),
     /// t.ex. "kalle99" ur https://github.com/kalle99/learn-csharp-with-oskar.git.
     /// Läraren använder det för att koppla ihop Kursappen med elevens fork.
+    /// Pekar origin på lärarens repo blir det tomt (det är inte elevens namn).
     /// </summary>
-    public string GithubNamn(string? rot)
+    public string GithubNamn(string? rot) => Git(rot).OriginFel ? "" : Git(rot).Origin;
+
+    /// <summary>Hur repot är kopplat till GitHub. Läses om högst var 20:e sekund.</summary>
+    public GitKoppling Git(string? rot)
     {
-        if (githubNamn != null || rot == null)
+        if (koppling != null && DateTime.Now - koppladLast < TimeSpan.FromSeconds(20))
         {
-            return githubNamn ?? "";
+            return koppling;
+        }
+        var origin = Agare(rot, "origin");
+        var upstream = Agare(rot, "upstream");
+        var originFel = origin.Length > 0
+            && (string.Equals(origin, Lararen, StringComparison.OrdinalIgnoreCase)
+                || string.Equals(origin, upstream, StringComparison.OrdinalIgnoreCase));
+        koppling = new GitKoppling(origin, upstream, originFel, upstream.Length == 0);
+        koppladLast = DateTime.Now;
+        return koppling;
+    }
+
+    /// <summary>Ägaren i adressen till en remote, t.ex. "kalle99". Tom om remoten saknas.</summary>
+    private static string Agare(string? rot, string remote)
+    {
+        if (rot == null)
+        {
+            return "";
         }
         try
         {
-            var start = new ProcessStartInfo("git", "remote get-url origin") { WorkingDirectory = rot, RedirectStandardOutput = true, RedirectStandardError = true };
+            var start = new ProcessStartInfo("git", $"remote get-url {remote}")
+            {
+                WorkingDirectory = rot,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+            };
             using var process = Process.Start(start)!;
             var adress = process.StandardOutput.ReadToEnd().Trim();
             process.WaitForExit();
             var traff = System.Text.RegularExpressions.Regex.Match(adress, @"github\.com[:/]([A-Za-z0-9-]+)/");
-            githubNamn = traff.Success ? traff.Groups[1].Value : "";
+            return traff.Success ? traff.Groups[1].Value : "";
         }
         catch (System.ComponentModel.Win32Exception)
         {
-            githubNamn = ""; // git saknas
+            return ""; // git saknas
         }
-        return githubNamn;
     }
 
     /// <summary>Hittar repots rotmapp: från --repo, från inställningarna eller genom att gå uppåt från programmet.</summary>
@@ -131,3 +160,6 @@ public sealed class Installningar
         return null;
     }
 }
+
+/// <summary>Repots koppling till GitHub: vem som äger origin och upstream, och om något är fel.</summary>
+public sealed record GitKoppling(string Origin, string Upstream, bool OriginFel, bool UpstreamSaknas);

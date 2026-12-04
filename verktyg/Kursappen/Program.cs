@@ -82,6 +82,7 @@ app.MapGet("/api/larare", () => Results.Json(larare.Lage, Handelser.Json));
 app.MapGet("/api/quiz", () => larare.Quiz is { } q ? Results.Json(q) : Results.Json(new { aktiv = false }));
 app.MapGet("/api/installningar", () => Results.Json(new { namn = installningar.VisningsNamn(rot), lararpanel = installningar.Lararpanel ?? "" }));
 app.MapGet("/api/handelser", handelser.Hantera);
+app.MapGet("/api/git", () => Results.Json(installningar.Git(rot), Handelser.Json));
 app.MapGet("/api/version", () => Results.Json(new
 {
     // Läraren har uppdaterat Kursappen och eleven har hämtat ändringarna, men inte installerat om.

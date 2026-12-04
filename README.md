@@ -30,6 +30,11 @@ I **din fork**: gå till fliken **Actions** och klicka på den gröna knappen
 *(Hoppar du över det här rättas ingenting när du pushar.)*
 
 ### Steg 3: Klona din fork till datorn
+
+> ⚠ **Klona din fork, inte lärarens repo.** Adressen ska innehålla **ditt** GitHub-namn,
+> inte `OskarRayFrayssinet`. Klonar du lärarens repo går det inte att pusha, och
+> läraren ser inte hur långt du har kommit.
+
 Byt `DITT-NAMN` mot **ditt eget** GitHub-namn:
 ```powershell
 mkdir C:\github-repos
@@ -42,7 +47,17 @@ cd learn-csharp-with-oskar
 Då kan du hämta nya övningar när läraren lägger ut dem:
 ```powershell
 git remote add upstream https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git
+git remote -v
 ```
+Kontrollera att `origin` har **ditt** namn och `upstream` har lärarens:
+```
+origin    https://github.com/DITT-NAMN/learn-csharp-with-oskar.git (fetch)
+origin    https://github.com/DITT-NAMN/learn-csharp-with-oskar.git (push)
+upstream  https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git (fetch)
+upstream  https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git (push)
+```
+Står det `OskarRayFrayssinet` på raderna med `origin`? Då har du klonat lärarens repo.
+Se [Om något strular](#om-något-strular). Kursappen varnar också med en röd ruta.
 
 ### Steg 5: Tala om vem du är för git
 Använd samma e-post som på GitHub:
@@ -80,7 +95,8 @@ och Visual Studio visar projekten i Solution Explorer.
 | Problem | Lösning |
 |---|---|
 | `git` eller `dotnet` känns inte igen | Installera programmet (steg 0) och **starta om PowerShell** |
-| `git push` ger `403` | Du har klonat lärarens repo. Klona **din fork** (steg 3) |
+| `git push` ger `403` eller *Permission … denied*, eller Kursappen visar en röd ruta om lärarens repo | Du har klonat lärarens repo i stället för din fork. Ditt arbete finns kvar. Koppla om (byt `DITT-NAMN`):<br>`git remote set-url origin https://github.com/DITT-NAMN/learn-csharp-with-oskar.git`<br>`git remote add upstream https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git`<br>`git push -u origin main`<br>Har du ingen fork än: klicka **Fork** på lärarens repo först |
+| `git push` nämner `workflow` och `scope` | Logga in på GitHub igen: `cmdkey /delete:git:https://github.com` och sedan `git push`. Välj inloggning i webbläsaren |
 | Testerna står som *Not Run* i Visual Studio | Windows-skyddet *Smart App Control* stoppar testerna. Visa läraren |
 | ▶ ger felet *class library cannot be started* | Högerklicka på ett `Provkor`-projekt → **Set as Startup Project** |
 | Kursappen hittar inte lärarpanelen | Klicka på lärarstatusen i Kursappen och skriv in adressen som läraren visar |
