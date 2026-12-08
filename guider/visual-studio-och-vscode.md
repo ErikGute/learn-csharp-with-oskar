@@ -63,7 +63,8 @@ Har du stängt ett fönster av misstag? Öppna det igen via **View**-menyn.
 | Köra utan debugger (snabbare) | **Ctrl+F5** |
 | Stoppa | **Shift+F5** |
 | Sätta en brytpunkt | Klicka i vänstermarginalen, eller **F9** |
-| Köra alla tester | **Test → Run All Tests** (Ctrl+R, A) |
+| Köra testerna för en övning | Högerklicka på övningens testprojekt, t.ex. **Grunder.Tests** → **Run Tests**. Det räcker, du behöver inte köra alla |
+| Köra alla tester i alla övningar | **Test → Run All Tests** (Ctrl+R, A). Tar längre tid |
 | Debugga ett test | Högerklicka på testet i Test Explorer → **Debug** |
 
 Mer om debuggern finns i [Testkör din kod själv](testkora.md#3-debuggern-stega-igenom-koden).
@@ -127,9 +128,9 @@ betyder *den här mappen*.
 
 | Jag vill… | Gör så här |
 |---|---|
-| Köra ett program | I terminalen: `dotnet run --project 01-grunder/Grunder.Provkor` |
+| Köra ett program | I terminalen: `dotnet run --project 01-grunder/Grunder.Provkor`, eller `dotnet run --project Main` för din egen kod |
 | Bygga | I terminalen: `dotnet build` |
-| Köra alla tester | Kolvikonen → ▶ högst upp. Eller i terminalen: `dotnet test` |
+| Köra testerna för en övning | Kolvikonen → för musen över t.ex. **Grunder.Tests** → ▶. Eller i terminalen: `dotnet test 01-grunder/Grunder.Tests` |
 | Debugga ett program | Öppna `Program.cs` i Provkör-projektet och tryck **F5**. Välj **C#** om VS Code frågar |
 | Sätta en brytpunkt | Klicka till vänster om radnumret, eller **F9** |
 | Debugga ett test | Högerklicka på den gröna/röda pilen bredvid testet → **Debug Test** |
@@ -163,7 +164,7 @@ terminalen inne i Visual Studio och VS Code:
 | Jag vill… | Kommando |
 |---|---|
 | Bygga allt | `dotnet build` |
-| Köra alla tester | `dotnet test` |
+| Köra testerna för en övning | `dotnet test 01-grunder/Grunder.Tests` |
 | Köra ett program | `dotnet run --project <mapp>` |
 | Se vad som ändrats | `git status` |
 | Spara och skicka | `git add .` → `git commit -m "…"` → `git push` |
@@ -179,7 +180,7 @@ GitHub Actions rättar din kod.
 |---|---|
 | Solution Explorer är tom (Visual Studio) | Du har öppnat en mapp i stället för `.sln`-filen. **File → Open → Project/Solution** |
 | Inga färger eller förslag i koden (VS Code) | C# Dev Kit är inte installerat, eller så har du öppnat en enskild fil i stället för mappen |
-| ▶ ger fel om *class library* | Fel startprojekt. Högerklicka på Provkör-projektet → **Set as Startup Project** |
+| ▶ ger fel om *class library* | Fel startprojekt. Högerklicka på **Main** eller Provkör-projektet → **Set as Startup Project** |
 | Testerna syns inte i Test Explorer | Bygg först (**Ctrl+Shift+B**) |
 | Testerna står som *Not Run* | Läs **Output**-fönstret (välj **Tests**). Visa läraren |
 | `dotnet` känns inte igen | .NET SDK är inte installerat. Starta om terminalen efter installationen |

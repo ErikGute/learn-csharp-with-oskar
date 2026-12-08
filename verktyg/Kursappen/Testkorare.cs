@@ -67,12 +67,13 @@ public sealed class Testkorare : IDisposable
         bevakare.Renamed += (_, e) => Andrad(e.FullPath);
         bevakare.EnableRaisingEvents = true;
 
-        // Första gången: bygg om allt från början så att alla kodtips kommer med.
+        // Vid start körs bara övningen som eleven jobbar med (den där en fil ändrades senast).
+        // De andra visar sitt senaste resultat och körs först när eleven sparar en fil i dem.
         lock (las)
         {
-            foreach (var nr in Ovningar.Keys)
+            if (AktuellOvning() is { } aktuell)
             {
-                vantandeOvningar.Add(nr);
+                vantandeOvningar.Add(aktuell);
             }
             vantandeFiler.Add("*");
         }
@@ -80,7 +81,7 @@ public sealed class Testkorare : IDisposable
         signal.Release();
     }
 
-    /// <summary>Kör om alla övningar (knappen "Kör alla tester").</summary>
+    /// <summary>Kör om alla övningar.</summary>
     public void KorAlla()
     {
         lock (las)
@@ -91,6 +92,46 @@ public sealed class Testkorare : IDisposable
             }
         }
         signal.Release();
+    }
+
+    /// <summary>Kör testerna för en övning (knappen "Kör testerna" på övningens kort).</summary>
+    public void KorOvning(string nr)
+    {
+        if (!Ovningar.ContainsKey(nr))
+        {
+            return;
+        }
+        lock (las)
+        {
+            vantandeOvningar.Add(nr);
+        }
+        signal.Release();
+    }
+
+    /// <summary>Övningen där eleven senast ändrade en fil, t.ex. "02". Null om ingen fil har ändrats.</summary>
+    private string? AktuellOvning()
+    {
+        string? basta = null;
+        var senast = DateTime.MinValue;
+        foreach (var (nr, testprojekt) in Ovningar)
+        {
+            var ovning = Path.GetDirectoryName(Path.GetDirectoryName(testprojekt))!;
+            var filer = Directory.EnumerateFiles(ovning, "*", SearchOption.AllDirectories)
+                .Where(f => Bevakade.Any(f.EndsWith) && !Path.GetFileName(f).Equals("README.md", StringComparison.OrdinalIgnoreCase))
+                .Where(f => !Path.GetRelativePath(ovning, f).Replace('\\', '/').Split('/')
+                    .Any(d => Ignorera.Contains(d) || d.EndsWith(".Tests", StringComparison.Ordinal)));
+            foreach (var fil in filer)
+            {
+                var tid = File.GetLastWriteTimeUtc(fil);
+                if (tid > senast)
+                {
+                    senast = tid;
+                    basta = nr;
+                }
+            }
+        }
+        // Inget ändrat än: börja med den första övningen som inte har något resultat.
+        return basta ?? Ovningar.Keys.OrderBy(n => n).FirstOrDefault(n => !resultat.ContainsKey(n));
     }
 
     private void Andrad(string sokvag)
@@ -113,6 +154,10 @@ public sealed class Testkorare : IDisposable
         {
             return;
         }
+        if (filnamn.Equals("README.md", StringComparison.OrdinalIgnoreCase))
+        {
+            return; // instruktionerna påverkar inte testerna
+        }
 
         lock (las)
         {
@@ -123,9 +168,10 @@ public sealed class Testkorare : IDisposable
             }
             else if (delar.Length == 1 && (filnamn.EndsWith(".props") || filnamn == ".editorconfig"))
             {
-                foreach (var alla in Ovningar.Keys)
+                // Gäller alla övningar, men det räcker att köra den som eleven jobbar med.
+                if (AktuellOvning() is { } aktuell)
                 {
-                    vantandeOvningar.Add(alla);
+                    vantandeOvningar.Add(aktuell);
                 }
             }
             vantandeFiler.Add(relativ);
@@ -269,8 +315,9 @@ public sealed class Testkorare : IDisposable
                     ? Path.GetRelativePath(rot, Path.GetDirectoryName(program)!).Replace('\\', '/')
                     : null,
                 Provkorning = LasProvkorning(nr),
+                Kord = resultat.ContainsKey(nr) || byggfel.ContainsKey(nr),
             };
-        }).Where(o => o.Totalt > 0 || o.Byggfel.Count > 0).ToList();
+        }).ToList();
 
         var kodtips = Kodgranskning.Forklara(varningar.Values.SelectMany(v => v).Concat(Kodgranskning.EgnaKontroller(rot)));
         var nasta = tester.FirstOrDefault(t => !t.Ok);
@@ -425,6 +472,9 @@ public sealed record OvningData(string Nr, string Namn, int Godkanda, int Totalt
 
     /// <summary>Senaste gången eleven körde programmet, eller null.</summary>
     public Provkorning? Provkorning { get; init; }
+
+    /// <summary>Testerna har körts minst en gång. Annars visas kortet med knappen "Kör testerna".</summary>
+    public bool Kord { get; init; }
 }
 
 /// <summary>Skrivs av Provkör-programmet till min-dashboard/provkorningar/NN.json när eleven kör det.</summary>

@@ -21,7 +21,7 @@ Uppgifterna blir lite svårare inom varje del. Den sista i varje del är en
 2. Ta bort `throw new NotImplementedException();` och skriv din kod.
 3. **Kör programmet** `Traning.Provkor` (▶). Raderna för uppgiften ska visa `RÄTT`.
    Se [▶ Kör programmet](#-kör-programmet--gör-det-innan-du-kör-testerna) nedan.
-4. **Testa** först när programmet visar `RÄTT`: **Test → Run All Tests**. Testet för uppgiften ska bli grönt.
+4. **Testa** först när programmet visar `RÄTT`: högerklicka på **Traning.Tests** i Solution Explorer → **Run Tests**. Testet för uppgiften ska bli grönt.
 5. Commit, och nästa uppgift. Pusha i slutet av lektionen.
 
 Du behöver inte göra uppgifterna i ordning. Fastnar du, hoppa till nästa
@@ -180,7 +180,7 @@ Prova själv (byt värden!)
           Presentera("Kim", 17)              ditt svar: "Jag heter Kim och är 17 år."
 
 Sammanfattning: 76 RÄTT, 0 FEL, 0 inte gjorda (av 76).
-Nästa steg: kör testerna (Test -> Run All Tests). De provar fler värden.
+Nästa steg: kör testerna för övningen. Högerklicka på Traning.Tests -> Run Tests. De provar fler värden.
 ```
 
 Raderna under *Prova själv* visar bara ditt svar, eftersom du väljer värdena själv där.

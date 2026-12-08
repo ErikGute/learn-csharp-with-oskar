@@ -86,6 +86,8 @@ Visual Studio öppnas med alla övningar. *(VS Code: skriv `code .` i stället.)
 3. **Kör programmet** för övning 01 innan du skriver någon kod: högerklicka på
    `Grunder.Provkor` → **Set as Startup Project** → **▶ Start**. Du ska se en lista
    där varje rad slutar med *(inte gjord än)*. Det betyder att allt fungerar.
+4. Vill du prova egen kod eller anropa dina metoder med egna värden? Använd
+   **[Main](Main)**, se [nedan](#main--kör-din-egen-kod).
 
 ✅ **Du är klar med uppstarten när:** Kursappen visar ditt namn och övningarna,
 och Visual Studio visar projekten i Solution Explorer.
@@ -98,7 +100,8 @@ och Visual Studio visar projekten i Solution Explorer.
 | `git push` ger `403` eller *Permission … denied*, eller Kursappen visar en röd ruta om lärarens repo | Du har klonat lärarens repo i stället för din fork. Ditt arbete finns kvar. Koppla om (byt `DITT-NAMN`):<br>`git remote set-url origin https://github.com/DITT-NAMN/learn-csharp-with-oskar.git`<br>`git remote add upstream https://github.com/OskarRayFrayssinet/learn-csharp-with-oskar.git`<br>`git push -u origin main`<br>Har du ingen fork än: klicka **Fork** på lärarens repo först |
 | `git push` nämner `workflow` och `scope` | Logga in på GitHub igen: `cmdkey /delete:git:https://github.com` och sedan `git push`. Välj inloggning i webbläsaren |
 | Testerna står som *Not Run* i Visual Studio | Windows-skyddet *Smart App Control* stoppar testerna. Visa läraren |
-| ▶ ger felet *class library cannot be started* | Högerklicka på ett `Provkor`-projekt → **Set as Startup Project** |
+| ▶ ger felet *class library cannot be started* | Högerklicka på **Main** eller ett `Provkor`-projekt → **Set as Startup Project** |
+| `git pull` ger `CONFLICT`, eller *Your local changes would be overwritten by merge* | Kör `.\hamta-nytt.cmd`. Det sparar ditt arbete och löser konflikten |
 | Kursappen hittar inte lärarpanelen | Klicka på lärarstatusen i Kursappen och skriv in adressen som läraren visar |
 | Annat | Läs [Så jobbar du i kursen](guider/sa-jobbar-du.md#när-något-går-fel), fråga en kompis, räck upp handen |
 
@@ -107,20 +110,40 @@ och Visual Studio visar projekten i Solution Explorer.
 ## Varje lektion
 
 ```
- Starta       Hämta nytt  →  Läs  →  Skriv kod  →  KÖR PROGRAMMET  →  Testa  →  Commit  →  Push
- Kursappen    från läraren   uppgift              (▶, ska visa     (Kursappen  (spara)    (skicka,
-                                                   RÄTT)            visar live)            rättning)
+ Starta       Hämta nytt  →  ┌─▶ Läs  →  Skriv kod  →  KÖR PROGRAMMET  →  Testa  →  Commit + PUSH ─┐
+ Kursappen    från läraren   │   uppgift              (▶, ska visa     (Kursappen  (efter VARJE    │
+                             │                         RÄTT)            visar live)  uppgift)       │
+                             └──────────────────────────── nästa uppgift ◀──────────────────────────┘
 ```
 
 ```powershell
 cd C:\github-repos\learn-csharp-with-oskar
-git pull --no-rebase --no-edit upstream main    # 1. hämta nytt från läraren
+.\hamta-nytt.cmd                                # 1. hämta nytt från läraren (om Kursappen säger det)
 start learn-csharp-with-oskar.sln               # 2. öppna övningarna
-# ... jobba, Kursappen visar dina resultat medan du sparar ...
+# ... jobba med EN uppgift, Kursappen visar dina resultat medan du sparar ...
 git add .                                       # 3. välj alla ändringar
 git commit -m "Löste uppgift 3"                 # 4. spara en version
 git push                                        # 5. skicka in, rättningen startar
+# ... och så igen för nästa uppgift
 ```
+
+> **📤 Pusha efter varje uppgift som blir grön, inte bara i slutet av lektionen.**
+> Läraren ser bara det du har pushat. Gröna tester i Kursappen eller Visual Studio
+> syns inte för läraren förrän du pushar. Pushen är också en säkerhetskopia om datorn
+> krånglar. Kursappen visar en gul ruta när du har något som inte är pushat, och den
+> blir röd efter 20 minuter.
+
+## Main – kör din egen kod
+
+Projektet **[Main](Main)** är din lekplats. Där kan du skriva vilken kod du vill och
+**anropa dina metoder från övningarna**, till exempel `Ovningar.StorstAvTva(3, 8)`.
+Main rättas inte.
+
+- **Kör:** högerklicka på **Main** → **Set as Startup Project** → **▶ Start**, eller
+  `dotnet run --project Main`.
+- **`Main/Program.cs`** är där programmet börjar. Där finns exempel på hur man anropar
+  en metod i en **annan fil** (`MinaMetoder.cs`) och i ett **annat projekt** (`using Grunder;`).
+- Läs mer i [Main/README.md](Main/README.md).
 
 ## Användbara kommandon
 
@@ -151,9 +174,10 @@ något annat, använd **[Uppslagsboken](uppslagsbok.html)**.
 | Kommando | Gör |
 |---|---|
 | `dotnet build` | Bygg allt och visa fel |
-| `dotnet test` | Kör alla tester |
-| `dotnet test --filter "DisplayName~01 ·"` | Kör bara testerna för övning 01 |
+| `dotnet test 01-grunder/Grunder.Tests` | Kör testerna för **en** övning (här 01). Det räcker |
+| `dotnet test` | Kör alla tester i alla övningar (tar längre tid) |
 | `dotnet run --project 04-traning/Traning.Provkor` | **Kör programmet** för en övning (här 04). Gör det före testerna |
+| `dotnet run --project Main` | Kör **Main**, din egen kod |
 | `dotnet format 01-grunder/Grunder` | Rätta formatering och kodstil automatiskt |
 
 ### Labbarna
@@ -168,7 +192,7 @@ något annat, använd **[Uppslagsboken](uppslagsbok.html)**.
 |---|---|
 | **Ctrl+Shift+B** | Bygg |
 | **F5** / **Ctrl+F5** | Kör med / utan debugger |
-| **Ctrl+R, A** | Kör alla tester |
+| Högerklicka på `Grunder.Tests` → **Run Tests** | Kör testerna för en övning (här 01) |
 | **F9** | Brytpunkt |
 | **Ctrl+K, Ctrl+D** | Formatera filen |
 | **Ctrl+.** | Snabbfix (glödlampan) |
@@ -214,8 +238,11 @@ Alla guider finns i **[guider/](guider/README.md)**. Läs de fem första innan d
 3. **Kör programmet.** Högerklicka på övningens `Provkor`-projekt → **Set as Startup Project** → **▶ Start**
    (eller `dotnet run --project 01-grunder/Grunder.Provkor`). Programmet kör din kod och visar
    *ditt svar* bredvid vad det *ska bli*. Raden för uppgiften ska visa `RÄTT`.
-4. **Kör testerna** först när programmet visar `RÄTT`: **Test → Run All Tests**.
+4. **Kör testerna för övningen** först när programmet visar `RÄTT`: högerklicka på övningens
+   `Tests`-projekt i Solution Explorer (t.ex. `Grunder.Tests`) → **Run Tests**. Kör inte alla
+   tester i alla övningar, det tar längre tid och visar en massa rött från övningar du inte har börjat på.
    Testerna provar fler värden än programmet, till exempel 0 och tomma listor.
+   *(Kursappen kör testerna för övningen av sig själv varje gång du sparar.)*
 5. Spara, committa och pusha:
    ```bash
    git add .
@@ -303,22 +330,31 @@ git diff --stat HEAD...upstream/main
 
 ### Hämta uppdateringarna
 
-Committa alltid ditt eget arbete först, och hämta sedan:
+Kursappen visar en blå ruta när läraren har lagt ut något nytt. Dubbelklicka då på
+**`hamta-nytt.cmd`** i repomappen, eller kör i PowerShell:
+```powershell
+cd C:\github-repos\learn-csharp-with-oskar
+.\hamta-nytt.cmd
+```
+Skriptet gör allt i ordning:
+1. **Sparar ditt arbete** i en commit.
+2. **Hämtar** lärarens nya version och slår ihop den med din.
+3. **Löser konflikter** av sig själv. I **dina** filer (din kod, `Provkor`, `Main`, `svar.txt`)
+   vinner din version där du och läraren har ändrat samma rader. I **lärarens** filer
+   (README, guider, tester, verktyg) används lärarens version.
+4. **Pushar**, så att läraren ser att du har det nya.
+
+Har du redan kört `git pull` och fått `CONFLICT`? Kör `.\hamta-nytt.cmd` ändå. Det löser
+konflikten som pågår. Står det något i rött: läs vad det står, och räck upp handen om du fastnar.
+
+<details>
+<summary>Utan skriptet (samma sak för hand)</summary>
+
 ```bash
 git add .
 git commit -m "Mitt arbete"
 git pull --no-rebase --no-edit upstream main
 git push
 ```
-
-Står det `CONFLICT`: räck upp handen.
-
-**Konflikt i en `Program.cs` i ett `Provkor`-projekt?** Det händer om du har ändrat i
-programmet och läraren har uppdaterat det. Ta lärarens nya version (dina lösningar i
-klassbiblioteket påverkas inte), till exempel för övning 01:
-```bash
-git checkout --theirs 01-grunder/Grunder.Provkor/Program.cs
-git add .
-git commit --no-edit
-git push
-```
+Står det `CONFLICT`: kör `.\hamta-nytt.cmd`, eller läs [Merge-konflikter](guider/merge-konflikter.md).
+</details>

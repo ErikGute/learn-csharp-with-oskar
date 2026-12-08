@@ -162,7 +162,7 @@ public sealed class Lararkoppling
             totalt = s.Totalt,
             kodtips = s.Kodtips.Count,
             nasta = s.Nasta,
-            ovningar = s.Ovningar.Select(o => new
+            ovningar = s.Ovningar.Where(o => o.Kord).Select(o => new
             {
                 nr = o.Nr,
                 namn = o.Namn,

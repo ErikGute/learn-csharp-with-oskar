@@ -16,7 +16,7 @@ jobba dig nedåt. Varje uppgift är en egen metod.
 2. Ta bort raden `throw new NotImplementedException();` och skriv din kod.
 3. **Kör programmet** `Grunder.Provkor` (▶). Raden för uppgiften ska visa `RÄTT`.
    Se [▶ Kör programmet](#-kör-programmet--gör-det-innan-du-kör-testerna) nedan.
-4. **Kör testerna** först när programmet visar `RÄTT`: **Test → Run All Tests**.
+4. **Kör testerna** först när programmet visar `RÄTT`: högerklicka på **Grunder.Tests** i Solution Explorer → **Run Tests**.
    Testerna för just den uppgiften ska bli gröna.
 5. Committa och pusha. Gå sedan vidare till nästa uppgift.
 
@@ -98,7 +98,7 @@ Prova själv (byt värden!)
           Summan av 1 till 100 är 5050
 
 Sammanfattning: 11 RÄTT, 0 FEL, 0 inte gjorda (av 11).
-Nästa steg: kör testerna (Test -> Run All Tests). De provar fler värden.
+Nästa steg: kör testerna för övningen. Högerklicka på Grunder.Tests -> Run Tests. De provar fler värden.
 ```
 
 Raderna under *Prova själv* visar bara ditt svar, eftersom du väljer värdena själv där.

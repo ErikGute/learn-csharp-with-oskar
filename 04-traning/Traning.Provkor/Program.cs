@@ -21,7 +21,7 @@
 //    –        uppgiften är inte gjord än (throw new NotImplementedException)
 //    KRASCH   din kod kraschade. Felet står på raden
 //
-//  Får du RÄTT på dina rader: kör testerna (Test -> Run All Tests).
+//  Får du RÄTT på dina rader: kör testerna för övningen. Högerklicka på Traning.Tests -> Run Tests.
 //  Testerna provar många fler värden, till exempel 0, negativa tal och tomma listor.
 //
 //  Den här filen rättas inte. Ändra fritt under "Prova själv" längst ner.
@@ -218,7 +218,7 @@ static class Provkorning
         }
         else if (ratt > 0)
         {
-            Console.WriteLine("Nästa steg: kör testerna (Test -> Run All Tests). De provar fler värden.");
+            Console.WriteLine("Nästa steg: kör testerna för övningen. Högerklicka på Traning.Tests -> Run Tests. De provar fler värden.");
         }
         else
         {

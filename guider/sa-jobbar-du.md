@@ -58,8 +58,9 @@ Instruktionerna finns i [README-filen i repots rot](../README.md#kom-igång-gör
 
 ### I början av lektionen
 1. Öppna PowerShell i repomappen: `cd C:\github-repos\learn-csharp-with-oskar`
-2. **Kolla om det finns något nytt** från läraren och hämta det i så fall.
-   Se [Nya övningar från läraren](../README.md#nya-övningar-från-läraren).
+2. **Har läraren lagt ut något nytt?** Kursappen visar då en blå ruta. Kör
+   `.\hamta-nytt.cmd`. Det sparar ditt arbete, hämtar det nya, löser eventuella
+   konflikter och pushar. Se [Nya övningar från läraren](../README.md#nya-övningar-från-läraren).
 3. Öppna solutionen: `start learn-csharp-with-oskar.sln`
 
 ### Under lektionen: jobba i små steg
@@ -83,23 +84,39 @@ Instruktionerna finns i [README-filen i repots rot](../README.md#kom-igång-gör
           │ ja
           ▼
    ┌──────────────┐
-   │ 5. Testa     │  Test → Run All Tests
+   │ 5. Testa     │  övningens tester: högerklicka på t.ex. Grunder.Tests → Run Tests
    └──────┬───────┘
           ▼
    ┌──────────────┐
    │ 6. Commit    │  spara en version med ett tydligt meddelande
    └──────┬───────┘
           ▼
+   ┌──────────────┐
+   │ 7. Push      │  skicka upp till din fork. Nu ser läraren det
+   └──────┬───────┘
+          ▼
       nästa uppgift
 ```
 
-Du behöver inte pusha efter varje uppgift, men **committa** gärna ofta.
-Varje commit är en sparpunkt som du kan gå tillbaka till.
+**Pusha efter varje uppgift som blir grön.** Läraren ser bara det du har
+pushat, inte det som är grönt i Kursappen eller i Visual Studio. Varje push
+startar också rättningen på GitHub och är en säkerhetskopia av ditt arbete.
+Kursappen visar en gul ruta när du har något som inte är pushat:
 
-### I slutet av lektionen
 ```powershell
 git add .
-git commit -m "Uppgift 1–4 i övning 01"
+git commit -m "Löste uppgift 3 i övning 01"
+git push
+```
+
+Vill du prova din kod med egna värden? Kör **[Main](../Main/README.md)**.
+Där kan du anropa dina metoder från alla övningar.
+
+### I slutet av lektionen
+Kolla att Kursappen visar **Allt är pushat**. Annars:
+```powershell
+git add .
+git commit -m "Uppgift 4 i övning 01"
 git push
 ```
 Gå sedan till din fork på GitHub och öppna fliken **Actions** för att se
@@ -116,9 +133,9 @@ i Start-menyn), även utan internet. Den uppdateras av sig själv när du sparar
 | Gör | Gör inte |
 |---|---|
 | ✅ Skriv kod i filerna som README:n anger | ❌ Ändra i testfilerna (`*.Tests`) |
-| ✅ Ändra fritt i Provkör-projekten | ❌ Ändra i lärarens filer, som `README.md` och `.github` |
+| ✅ Ändra fritt i Provkör-projekten och i **Main** | ❌ Ändra i lärarens filer, som `README.md` och `.github` |
 | ✅ Committa ofta, med tydliga meddelanden | ❌ Klicka på **Discard commits** på GitHub |
-| ✅ Pusha i slutet av varje lektion | ❌ Klona lärarens repo i stället för din fork |
+| ✅ Pusha efter varje uppgift som blir grön | ❌ Klona lärarens repo i stället för din fork |
 | ✅ Hämta lärarens uppdateringar när det finns några | ❌ Skapa en ny fork om något strular. Fråga i stället |
 
 Att du bara ändrar i **dina** filer gör att lärarens uppdateringar alltid

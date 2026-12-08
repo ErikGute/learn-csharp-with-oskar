@@ -47,7 +47,7 @@ göra dem gröna, en i taget.
 | | På din dator | På GitHub (autorättning) |
 |---|---|---|
 | **Var** | Test Explorer i Visual Studio | Fliken **Actions** i din fork |
-| **När** | När du klickar **Run All Tests** | Automatiskt, varje gång du pushar |
+| **När** | När du högerklickar på övningens `Tests`-projekt → **Run Tests** (och i Kursappen varje gång du sparar) | Automatiskt, varje gång du pushar |
 | **Till för** | Dig, medan du jobbar | Dig *och* läraren. Det är den som räknas |
 | **Kräver** | .NET på datorn | Ingenting, det körs på GitHubs servrar |
 

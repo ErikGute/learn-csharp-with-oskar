@@ -9,7 +9,7 @@ Du ska skriva egna metoder som kontrollerar och sorterar listor med heltal.
 ## Så jobbar du
 1. Skriv koden för en uppgift i `Sortering.cs`.
 2. **Kör programmet** `SorteraLista.Provkor` (▶). Raderna för uppgiften ska visa `RÄTT`.
-3. **Kör testerna** först när programmet visar `RÄTT`: **Test → Run All Tests**.
+3. **Kör testerna** först när programmet visar `RÄTT`: högerklicka på **SorteraLista.Tests** i Solution Explorer → **Run Tests**.
 4. Committa och pusha.
 
 Tips: använd debuggern för att se hur bubbelsorteringen byter plats på talen
@@ -85,7 +85,7 @@ Prova själv (byt värden!)
           Har originallistan ändrats? Det får den inte göra!
 
 Sammanfattning: 5 RÄTT, 0 FEL, 0 inte gjorda (av 5).
-Nästa steg: kör testerna (Test -> Run All Tests). De provar fler värden.
+Nästa steg: kör testerna för övningen. Högerklicka på SorteraLista.Tests -> Run Tests. De provar fler värden.
 ```
 
 Raderna under *Prova själv* visar bara ditt svar, eftersom du väljer värdena själv där.
